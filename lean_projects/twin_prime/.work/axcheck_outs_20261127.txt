@@ -1,0 +1,20 @@
+=== axcheck.lean (qualified probes) 2026-11-27T04:48:24-08:00
+info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+info: installing /tmp/.elan/toolchains/leanprover--lean4---v4.36.0
+.work/axcheck.lean:2:14: error(lean.unknownIdentifier): Unknown constant `TwinPrime.twinPrimeConstant_pos`
+.work/axcheck.lean:3:14: error(lean.unknownIdentifier): Unknown constant `TwinPrime.twinPrimeConstant_approx`
+.work/axcheck.lean:4:14: error(lean.unknownIdentifier): Unknown constant `TwinPrime.twinPrimeConstant_lt_two`
+.work/axcheck.lean:5:14: error(lean.unknownIdentifier): Unknown constant `TwinPrime.twinPrimeConstant_gt_one`
+.work/axcheck.lean:6:14: error(lean.unknownIdentifier): Unknown constant `TwinPrime.singularSeries_pos`
+.work/axcheck.lean:7:14: error(lean.unknownIdentifier): Unknown constant `TwinPrime.asymptoticPrimeGapCount_grows`
+.work/axcheck.lean:8:14: error(lean.unknownIdentifier): Unknown constant `TwinPrime.zhangBoundedGap`
+.work/axcheck.lean:9:14: error(lean.unknownIdentifier): Unknown constant `TwinPrime.isAdmissible_twin`
+exit=1
+=== axcheck2.lean (bare + qualified + print namespace)
+.work/axcheck2.lean:2:8: error(lean.unknownIdentifier): Unknown identifier `TwinPrime.IsAdmissible`
+.work/axcheck2.lean:3:8: error(lean.unknownIdentifier): Unknown identifier `IsAdmissible`
+.work/axcheck2.lean:4:6: error: unexpected token 'namespace'; expected 'axioms', 'eqns', 'equations', 'sig', 'sorries', 'tactic', identifier or string literal
+exit=1
+=== axcheck3.lean (doubled-namespace probe)
+.work/axcheck3.lean:2:8: error(lean.unknownIdentifier): Unknown identifier `TwinPrime.TwinPrime.IsAdmissible`
+exit=1

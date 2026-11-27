@@ -1,0 +1,1532 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{stmaryrd}
+\sloppy
+\emergencystretch=2em
+\usepackage{etoolbox}
+\usepackage[htt]{hyphenat}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\AtBeginEnvironment{Shaded}{\scriptsize}
+\makeatletter
+\protected\def\ {\penalty50 \hskip0.3333em\relax\char"20 \penalty50 }
+\makeatother
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\hypertarget{a-machine-verified-core-for-the-twin-prime-conjecture-program-in-lean-4-mathlib-v4.36}{%
+\section{A Machine-Verified Core for the Twin Prime Conjecture Program
+in Lean 4 / Mathlib
+v4.36}\label{a-machine-verified-core-for-the-twin-prime-conjecture-program-in-lean-4-mathlib-v4.36}}
+
+\hypertarget{admissible-tuples-a-rigorously-bracketed-twin-prime-constant-and-a-critical-audit-of-the-bounded-gap-and-asymptotic-stubs}{%
+\subsection{Admissible Tuples, a Rigorously Bracketed Twin Prime
+Constant, and a Critical Audit of the Bounded-Gap and Asymptotic
+Stubs}\label{admissible-tuples-a-rigorously-bracketed-twin-prime-constant-and-a-critical-audit-of-the-bounded-gap-and-asymptotic-stubs}}
+
+\textbf{Artifact:} \texttt{lean\_projects/twin\_prime/TwinPrime.lean}
+--- 745 lines, SHA-256
+\texttt{f27df0cac226c1a7f16a5057d2d7f6f49b5f22b2018aab10acf7c877be7ae90e}
+(dated 2026-11-27) \textbf{Toolchain:} \texttt{leanprover/lean4:v4.36.0}
+(elan-pinned) · Mathlib @ tag \texttt{v4.36.0},
+\texttt{lake-manifest.json} rev
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842} \textbf{Build:}
+\texttt{lake\ build} →
+\texttt{Build\ completed\ successfully\ (7080\ jobs)}, exit 0, zero
+warnings, \textbf{zero \texttt{sorry}} (transcript: §8.2, persisted at
+\texttt{.work/build\_transcript\_full\_20261127.txt}) \textbf{Axiom
+audit:} all 13 public theorems depend on exactly
+\texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}} (Appendix B)
+
+\hypertarget{notation}{%
+\subsubsection{Notation}\label{notation}}
+
+Throughout, products and sums over \(p\) are \textbf{restricted to prime
+\(p\)} unless stated otherwise; we write \(\prod_{p \ge 3}\) for
+\(\prod_{\substack{p \text{ prime}\\ p \ge 3}}\). \(\lvert A \rvert\)
+denotes cardinality. \(\prod'\!_p\) is Mathlib's infinite product
+\texttt{tprod} over \(\mathbb{N}\); the product \emph{factors} equal
+\(1\) off the participating primes (nothing vanishes).
+\(\Pi_2 := \prod_{p \ge 3}\bigl(1 - (p-1)^{-2}\bigr)\) and
+\(C_2 := 2\,\Pi_2\) --- see §2.3 for the convention and §2.4 for what
+\(\prod'\) means in Lean. Display math uses
+\texttt{\textbackslash{}frac}; running text uses
+\texttt{\textbackslash{}tfrac}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{abstract}{%
+\subsection{Abstract}\label{abstract}}
+
+We report on a Lean 4 formalization at the elementary-analytic
+foundations of the twin prime problem. The artifact
+\texttt{TwinPrime.lean} formalizes: (i) the notion of an
+\emph{admissible} integer tuple, with admissibility of \(\{0,2\}\) and
+of all shifts \(\{s, s+2\}\); (ii) a \textbf{rigorous bracket for the
+twin prime Euler product},
+\[\frac{9}{16} \;\le\; \Pi_2 \;=\; \prod_{p \ge 3}\left(1 - \frac{1}{(p-1)^2}\right) \;\le\; \frac{3}{4},\]
+carried by Mathlib's \texttt{HasProd}/\texttt{tprod} convergence theory;
+(iii) the consequent bracket \(\tfrac{9}{8} \le C_2 \le \tfrac{3}{2}\)
+for the normalized twin prime constant \(C_2 = 2\,\Pi_2\), which
+contains the tabulated value \(C_2 \approx 1.3203236\ldots\); and (iv) a
+divergence theorem for a singular-series-weighted asymptotic prime-gap
+count \emph{under an admissibility hypothesis}. The estimates are
+uniform: the key tail bound is formalized as ``for every \textbf{finite}
+set \(T\) of primes \(p \ge 5\),
+\(\sum_{p \in T} (p-1)^{-2} \le \tfrac14\)'', avoiding any appeal to
+convergence of \(\sum_p (p-1)^{-2}\).
+
+Beyond the proofs, the report contains a critical audit of the seven
+stubbed theorems it was commissioned to discharge: three were
+\textbf{false as originally stated} (two required the addition of an
+admissibility hypothesis, one required amending the \emph{definition} of
+the twin prime constant, which we disclose with the pre-change source
+quoted); one was a verbatim duplicate of another theorem; one (``Zhang's
+bounded-gap theorem'', as written) turns out to be a two-line
+consequence of Euclid's theorem, and we document why the genuine
+Zhang--Maynard--Tao theorem is not formalizable in the available
+library. All 745 lines compile with zero warnings; the axiom audit
+(§8.3) shows every public result uses only the three standard axioms.
+Section 7 records, with sources verified against the pinned Mathlib
+tree, the Lean 4 core facts and current-API surprises that shaped the
+development.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{introduction}{%
+\subsection{1. Introduction}\label{introduction}}
+
+\hypertarget{mathematical-setting}{%
+\subsubsection{1.1 Mathematical setting}\label{mathematical-setting}}
+
+The twin prime conjecture --- infinitely many primes \(p\) with \(p+2\)
+prime --- is open. The progress that is known rests on an
+elementary-analytic scaffolding that this artifact mirrors at the level
+of definitions and estimates.
+
+For a \(k\)-tuple of distinct integers
+\(\mathcal{H} = \{h_1, \dots, h_k\}\), let \(\nu_{\mathcal{H}}(p)\) be
+the number of residue classes mod \(p\) occupied by \(\mathcal{H}\). The
+Hardy--Littlewood \(k\)-tuple conjecture {[}1{]} predicts
+\[\pi_{\mathcal{H}}(x) \;=\; \#\{n \le x : n + h_1, \dots, n + h_k \text{ all prime}\} \;\sim\; \mathfrak{S}(\mathcal{H}) \int_2^x \frac{dt}{(\log t)^k},\]
+where
+\(\mathfrak{S}(\mathcal{H}) \;=\; \prod_{p} \left(1 - \frac{\nu_{\mathcal{H}}(p)}{p}\right)\left(1 - \frac{1}{p}\right)^{-k}\),
+and \(\mathfrak{S}(\mathcal{H}) > 0\) exactly when \(\mathcal{H}\) is
+\textbf{admissible}, i.e.~\(\nu_{\mathcal{H}}(p) < p\) for every prime
+\(p\) {[}1, 7{]}. For \(\mathcal{H} = \{0,2\}\) the singular series
+specializes (see {[}7, 8{]} for the classical normalization bookkeeping)
+to
+\[\mathfrak{S}_{\{0,2\}} \;=\; 2\prod_{p \ge 3}\left(1 - \frac{1}{(p-1)^2}\right) \;=\; 2\,\Pi_2 \;=\; C_2 \;\approx\; 1.3203236\ldots\]
+under the convention of §2.3 (the formula fixes the value; only the
+symbol attached to it is conventional). On the theorem side, Zhang
+{[}3{]} proved \(\liminf_n (p_{n+1} - p_n) < \infty\), and Maynard's
+multidimensional sieve {[}4{]}, sharpened by the joint optimization D.
+H. J. Polymath, \emph{Variants of the Selberg sieve, and bounded
+intervals containing many primes}, Res. Math. Sci. \textbf{1} (2014),
+Art. 12 {[}12{]}, gives \(\liminf_n (p_{n+1} - p_n) \le 246\) --- in the
+equivalent form ``infinitely many pairs of distinct primes \(p_1, p_2\)
+with \(|p_1 - p_2| \le 246\)'', stated as Theorem 6 of Maynard's survey
+{[}13{]} (copy consulted: arXiv:1910.14674v1). None of that machinery
+exists in Mathlib in any form --- no theorem statements, no files
+(cf.~§2.5); the gap is structural.
+
+\hypertarget{project-history-and-the-stub-taxonomy}{%
+\subsubsection{1.2 Project history and the stub
+taxonomy}\label{project-history-and-the-stub-taxonomy}}
+
+The commissioned baseline compiled with \textbf{ten} \texttt{sorry}
+sites: three admissibility stubs, designated per the commissioning
+instructions (a chat artifact; no spec file exists in the tree) as
+\emph{expected} warnings pinned at declaration lines 22/26/30, and seven
+tail stubs at backup lines 158--202 (\texttt{.work/TwinPrime.lean.bak}).
+Triage showed the tail to be mathematically mis-stated in several ways:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+stub (\texttt{.bak} line)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+defect found
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+resolution
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{twinPrimeConstant\_pos} (158) & true, nontrivial & proved \\
+\texttt{twinPrimeConstant\_approx} (162) & \textbf{verbatim duplicate of
+\texttt{pos}} despite docstring advertising ``approximately 1.32032'' &
+restated as \(\tfrac98 \le C_2 \le \tfrac32\), proved \\
+\texttt{twinPrimeConstant\_lt\_two} (166) & true & proved \\
+\texttt{twinPrimeConstant\_gt\_one} (170) & \textbf{false as stated}
+under the then-current definition (§5.3) & definition amended; proved \\
+\texttt{singularSeries\_pos} (189) & \textbf{false as stated}
+(counterexample §5.4) & restated with admissibility hypothesis;
+proved \\
+\texttt{asymptoticPrimeGapCount\_grows} (198) & \textbf{false as stated}
+(same mechanism) & restated with admissibility hypothesis; proved \\
+\texttt{zhangBoundedGap} (202) & true but \textbf{vacuously weak} as
+written & proved; audited (§5.6) \\
+\end{longtable}
+
+So: three of the seven were false as written, one was a duplicate, one
+was trivially weak, two were true as stated. After the tail was
+eliminated (build green, warnings exactly at the pinned 22/26/30), a
+course correction authorized discharging the last three admissibility
+stubs; the file is now entirely sorry-free.
+
+\hypertarget{contributions}{%
+\subsubsection{1.3 Contributions}\label{contributions}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  All ten stubs discharged: \textbf{13 public theorems, 19 private
+  lemmas, 0 \texttt{sorry}}, green build (§4, §8).
+\item
+  \textbf{The bracket theorem} \(\tfrac{9}{16} \le \Pi_2 \le \tfrac34\)
+  with \(\tfrac98 \le C_2 \le \tfrac32\) as public shadow (§5.2--5.3):
+  fully elementary --- Bernoulli's inequality for finite products, a
+  telescoping \(\sum_j \bigl(\tfrac{1}{j-1} - \tfrac1j\bigr)\) bound, a
+  finite-set tail bound over primes, and monotone-net convergence in
+  Mathlib's \texttt{tprod} framework.
+\item
+  \textbf{Divergence of the log-power integral}
+  \(\int_2^x (\log t)^{-k} dt \to \infty\) with the explicit
+  rational-scaled lower bound \(\frac{1}{k^k}\log\frac{x}{2}\) (§5.5,
+  §6).
+\item
+  \textbf{An audit} with exhibited counterexamples for false-as-stated
+  claims, a two-line demonstration of the stated form's weakness for
+  \texttt{zhangBoundedGap}, and full disclosure of one public-definition
+  change (§5.3, §5.4, §5.6).
+\item
+  \textbf{An engineering record} (§7): the Lean 4 core facts and
+  current-Mathlib API facts (with bundled-source citations) that a
+  developer targeting \texttt{v4.36.0} must know; several defeat
+  textbook tactic scripts silently.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{background}{%
+\subsection{2. Background}\label{background}}
+
+\hypertarget{admissibility}{%
+\subsubsection{2.1 Admissibility}\label{admissibility}}
+
+A tuple \(h : \mathrm{Fin}\,k \to \mathbb{Z}\) is \textbf{admissible}
+when for every prime \(p\),
+\[\bigl\lvert \{\, h(i) \bmod p \;:\; i \in \mathrm{Fin}\,k \,\} \bigr\rvert \;<\; p .\]
+The artifact's definition (\texttt{TwinPrime.lean:18},
+\texttt{IsAdmissible}) is exactly this with Mathlib \texttt{Finset}
+machinery. Note the definition treats \(k = 0\) vacuously
+(\(\nu_p = 0 < p\)): the empty tuple counts as admissible; Theorem 1's
+\(k = 0\) case is this degenerate instance, and we flag it rather than
+paper over it.
+
+\hypertarget{the-true-singular-series-and-the-artifacts-01-surrogate}{%
+\subsubsection{2.2 The true singular series and the artifact's 0/1
+surrogate}\label{the-true-singular-series-and-the-artifacts-01-surrogate}}
+
+The classical \(\mathfrak{S}(\mathcal{H})\) of §1.1 is a convergent
+Euler product with non-trivial magnitudes. The artifact instead defines
+(\texttt{TwinPrime.lean:675}, \texttt{singularSeriesAtPrime}) the
+\textbf{indicator of local obstruction}:
+\[\text{factor at } p \;=\; \begin{cases} 0, & p \text{ prime and } \nu_h(p) = p,\\ 1, & \text{otherwise}, \end{cases} \qquad \texttt{singularSeries}\;h \;=\; \prod\nolimits'_p\; \text{factor at } p,\]
+and models the Hardy--Littlewood main term as
+\(\texttt{singularSeries}\;h \cdot \int_2^x (\log t)^{-k}\,dt\)
+(\texttt{asymptoticPrimeGapCount}). This is a \textbf{0/1 surrogate
+model of the support of the singular series}: it certifies ``no local
+obstruction'' but carries no magnitude information --- it equals \(1\)
+for \emph{every} admissible tuple, hence cannot express
+\(\mathfrak{S}_{\{0,2\}} \approx 1.32\), the quantity the headline
+brackets concern. \textbf{No theorem in the artifact relates the
+surrogate to \(\mathfrak{S}\).} The theorems proved about it (§5.4) are
+its positivity characterization under admissibility (forward implication
+only), and we use ``singular series'' in headings only as an
+abbreviation of ``surrogate singular series''.
+
+\hypertarget{the-twin-prime-constant-and-its-conventions}{%
+\subsubsection{2.3 The twin prime constant and its
+conventions}\label{the-twin-prime-constant-and-its-conventions}}
+
+Literature convention is split. Some authors (e.g.~{[}8{]}, {[}9{]})
+define the twin prime constant as
+\(\Pi_2 = \prod_{p\ge3}(1 - (p-1)^{-2}) \approx 0.6601618\ldots\) and
+state the conjectural asymptotic with a leading \(2\Pi_2\); others
+absorb the \(2\) into the constant. This artifact adopts the
+\emph{normalized} convention
+\[C_2 \;:=\; 2\,\Pi_2 \;=\; 2\prod_{p \ge 3}\left(1 - \frac{1}{(p-1)^2}\right) \;\approx\; 1.3203236316980\ldots\;,\]
+matching its public \texttt{noncomputable\ def\ twinPrimeConstant}
+(§5.3) and its docstring; with this convention
+\(\mathfrak{S}_{\{0,2\}} = C_2\) (as \(k\)-tuple singular series
+conventions in {[}7{]} fix the factor). In particular, Maynard's survey
+{[}13{]} adopts \emph{precisely this normalization} as the constant
+\(S\) of its Conjecture 2 (Quantitative Twin Prime Conjecture):
+\(S = 2\prod_{p\ge3}\bigl(1 - (p-1)^{-2}\bigr)\),
+character-for-character the artifact's definition (p.~1 of the consulted
+copy). The artifact's Theorem E (§5.3),
+\(\tfrac98 \le C_2 \le \tfrac32\), is therefore a machine-verified
+enclosure of \emph{the constant \(S\) in Maynard's Conjecture 2} ---
+note the scope of that claim: it encloses the constant appearing in the
+(still open) quantitative conjecture, not the conjecture itself, and it
+is a rigorous inequality with rational endpoints, not a numerical
+estimate. The tabulated digits are cited for orientation only --- every
+formal result here is an inequality with \textbf{rational endpoints},
+independent of external computation. (Page values of \(C_2\) per {[}8,
+9{]}; the decimal is quoted at 13 places as tabulated --- verify against
+the publisher at camera-ready.)
+
+\hypertarget{infinite-products-in-lean-hasprod-tprod-and-why-convergence-comes-first}{%
+\subsubsection{\texorpdfstring{2.4 Infinite products in Lean:
+\texttt{HasProd}, \texttt{tprod}, and why convergence comes
+first}{2.4 Infinite products in Lean: HasProd, tprod, and why convergence comes first}}\label{infinite-products-in-lean-hasprod-tprod-and-why-convergence-comes-first}}
+
+Mathlib defines, for \(f : \iota \to \alpha\) in a topological monoid
+{[}10, module \texttt{Mathlib.Topology.Algebra.InfiniteSum.Defs}{]},
+\texttt{HasProd\ f\ a} as convergence of the \textbf{net of finite
+partial products} \(s \mapsto \prod_{i \in s} f(i)\) along finset
+inclusion, and \texttt{∏\textquotesingle{}\ i,\ f\ i} (\texttt{tprod})
+as its limit \textbf{when it exists --- and as \texttt{1} otherwise}.
+The fallback is a trap: statements about a non-convergent family become
+statements about the number \(1\) --- a lower bound like
+\(\prod'\! f \ge \tfrac{9}{16}\) would be \emph{vacuously true of the
+wrong thing} (and an upper bound \(\prod'\! f \le \tfrac34\) vacuously
+false), silently either way. Every bracket result in this artifact is
+therefore preceded by a genuine convergence proof (Theorem A), and
+estimates are transported from finite partial products via the
+antitone-net characterization \texttt{HasProd.tprod\_eq}.
+
+\hypertarget{related-formalizations}{%
+\subsubsection{2.5 Related
+formalizations}\label{related-formalizations}}
+
+Mathlib \texttt{v4.36.0} contains \texttt{tprod}, \texttt{HasProd}, the
+order topology's \texttt{ciInf} completeness lemmas, and the
+\texttt{Real.log}/\texttt{rpow} API used wholesale here; the elementary
+input \texttt{Nat.exists\_infinite\_primes} (Euclid) is used verbatim in
+§5.6. Against the formalization-literature benchmark, our scope is
+modest: the prime number theorem has been formalized in Lean twice ---
+Eberhard--Filipi--Thomas's formulation work for the PNT in Lean {[}5{]},
+and Avigad--Cruz--Filipi--Kapulkin--Mainard--Viatour's self-contained
+synthetic proof of the PNT for arithmetic progressions {[}6{]}. Neither,
+nor anything in Mathlib, reaches sieve theory: no Bombieri--Vinogradov
+theorem, no GPY-style or Maynard weight machinery {[}2, 4{]}, no
+bounded-gap machinery exists in the library, which is the concrete
+reason §5.6's ``genuine theorem'' cannot be stated in Lean today without
+importing research-level analytic number theory by hand.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{the-formalization-environment}{%
+\subsection{3. The formalization
+environment}\label{the-formalization-environment}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{{-}{-} lakefile.lean (verbatim)}
+\NormalTok{import Lake}
+\NormalTok{open Lake DSL}
+
+\NormalTok{package «twin\_prime» \{ \}}
+
+\NormalTok{require mathlib from git}
+\NormalTok{  "https://github.com/leanprover{-}community/mathlib4.git" @ "v4.36.0"}
+
+\NormalTok{@[default\_target]}
+\NormalTok{lean\_lib TwinPrime}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Artifact & \texttt{TwinPrime.lean}, 745 lines, \texttt{module}-headed,
+\texttt{namespace\ TwinPrime} (open at EOF) \\
+SHA-256 & \texttt{f27df0c...be7ae90e} (full hash in header; compute with
+\texttt{sha256sum\ TwinPrime.lean}) \\
+Toolchain & \texttt{leanprover/lean4:v4.36.0}; elan-pinned {[}11{]} \\
+Mathlib & git tag \texttt{v4.36.0}, manifest rev
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842} --- the official
+tagged checkout, \emph{not} a dev snapshot \\
+Build targets & \texttt{lake\ build} builds \textbf{only} the default
+target \texttt{lean\_lib\ TwinPrime}; sibling files
+\texttt{GPYSieve.lean}, \texttt{SelbergSieveGPY.lean},
+\texttt{Test.lean} are \textbf{not} built (§5.7) \\
+Imports & exactly 8 lines, one module each (Lean 4 syntax); homes
+verified: \texttt{tprod}/\texttt{HasProd} →
+\texttt{Mathlib.Topology.Algebra.InfiniteSum.Defs}; FTC →
+\texttt{...IntervalIntegral.FundThmCalculus}; \texttt{Nat.Prime} →
+\texttt{Mathlib.Data.Nat.Prime.Basic} \\
+Cast convention & the file writes both \texttt{(p\ :\ ℝ)\ -\ 1} and
+\texttt{(p\ -\ 1\ :\ ℝ)}; these coincide only because the enclosing
+branches force \(p \ge 2\) --- the first avoids \texttt{Nat} truncated
+subtraction outright and is the safer pattern \\
+Lint & zero warnings; zero \texttt{sorry} (verified by grep and by the
+warning-free build) \\
+\end{longtable}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{results-at-a-glance-labels-used-throughout}{%
+\subsection{4. Results at a glance (labels used
+throughout)}\label{results-at-a-glance-labels-used-throughout}}
+
+Partial census of the public surface (Appendix A is the complete list,
+private declarations included).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2105}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1579}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lean name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+visibility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+line
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Thm 1 & \texttt{isAdmissible\_zero} & public & 22 & proved (was
+intentional stub) \\
+2 & Thm 2 & \texttt{isAdmissible\_one} & public & 56 & proved (was
+intentional stub) \\
+3 & Thm 3 & \texttt{isAdmissible\_one\_const} & public & 59 & proved
+(was intentional stub) \\
+4 & --- & \texttt{isAdmissible\_twin} & public & 83 & pre-existing \\
+5 & --- & \texttt{isAdmissible\_shift} & public & 116 & pre-existing \\
+6 & --- & \texttt{isAdmissible\_shifted\_twin} & public & 179 &
+pre-existing \\
+7 & Thm A & \texttt{hasProd\_f} (+ \texttt{tprod\_f\_eq\_iInf}) &
+\textbf{private} & 236, 239 & proved \\
+8 & Thm B & \texttt{tprod\_f\_le\_34} & \textbf{private} & 242 &
+proved \\
+9 & Thm C & \texttt{netP\_ge\_916}, \texttt{tprod\_f\_ge\_916} &
+\textbf{private} & 393, 481 & proved \\
+10 & Thm D & \texttt{twinPrimeConstant\_pos} & public & 622 & proved
+(was stub) \\
+11 & Thm E & \texttt{twinPrimeConstant\_approx} & public & 637 &
+\textbf{restated} \& proved (was stub) \\
+12 & Thm F & \texttt{twinPrimeConstant\_lt\_two} & public & 652 & proved
+(was stub) \\
+13 & Thm G & \texttt{twinPrimeConstant\_gt\_one} & public & 661 & proved
+\textbf{after def amendment} (was stub) \\
+14 & Thm H & \texttt{singularSeries\_pos} & public & 699 &
+\textbf{restated} \& proved (was stub) \\
+15 & Thm I & \texttt{asymptoticPrimeGapCount\_grows} & public & 718 &
+\textbf{restated} \& proved (was stub) \\
+16 & Thm J & \texttt{log\_integral\_tendsto} & \textbf{private} & 575 &
+proved \\
+17 & Thm K & \texttt{zhangBoundedGap} & public & 742 & proved as
+written; audited \\
+\end{longtable}
+
+The private/public split matters for consumers (§9): the headline
+bracket \(\tfrac{9}{16} \le \Pi_2 \le \tfrac34\) is carried by
+\textbf{private} lemmas and is publicly available only through the
+shadow \(\tfrac98 \le C_2 \le \tfrac32\) and through \(0 < C_2\). Adding
+public accessors is a trivial follow-up, recorded in §9.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{the-theorems}{%
+\subsection{5. The theorems}\label{the-theorems}}
+
+\hypertarget{admissibility-core-theorems-13}{%
+\subsubsection{5.1 Admissibility core (Theorems
+1--3)}\label{admissibility-core-theorems-13}}
+
+\textbf{Theorem 1 (\texttt{isAdmissible\_zero}).} \emph{For all \(k\),
+the constant tuple \(h \equiv 0\) is admissible.} For a prime \(p\), the
+image of \(\mathrm{Fin}\,k\) under \(i \mapsto 0 \bmod p\) is
+\(\varnothing\) when \(k = 0\) (where admissibility is vacuous by §2.1)
+and \(\{0\}\) when \(k \ge 1\), since \(0 \bmod p = 0\); hence the image
+has cardinality \(0\) or \(1 < p\) (as \(p \ge 2\)). \emph{Formal
+route:} the \(k = 0\) case proves the image empty by \texttt{Finset.ext}
+from \(i.\mathrm{val} < 0\) refutable for \(i : \mathrm{Fin}\,0\); the
+\(k = k'+1\) case identifies the image with \(\{0\}\)
+(\texttt{Finset.ext} + \(\mathrm{simp}\) on membership) and closes with
+\texttt{Finset.card\_singleton} and \texttt{omega} fed by
+\texttt{have\ htwo\ :\ 2\ ≤\ p\ :=\ Nat.Prime.two\_le\ hp}.
+
+\textbf{Theorem 2 (\texttt{isAdmissible\_one})} is the instance
+\(k = 1\) of Theorem 1, proved by \texttt{isAdmissible\_zero\ 1}.
+
+\textbf{Theorem 3 (\texttt{isAdmissible\_one\_const}).} \emph{For
+\(c \in \mathbb{Z}\), \(\{c\}\) is admissible:} the image mod \(p\) is
+the singleton \(\{c \bmod p\}\), cardinality \(1 < p\). \(\blacksquare\)
+
+\hypertarget{the-euler-product-machinery-and-the-bracket}{%
+\subsubsection{5.2 The Euler product machinery and the
+bracket}\label{the-euler-product-machinery-and-the-bracket}}
+
+The private factor function
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{private noncomputable def f (p : ℕ) : ℝ :=}
+\NormalTok{  if p.Prime ∧ 3 ≤ p then 1 {-} 1 / ((p : ℝ) {-} 1) \^{} 2 else 1}
+\end{Highlighting}
+\end{Shaded}
+
+turns \(\prod_p' f(p)\) into \(\Pi_2\).
+
+\textbf{Theorem A (convergence; \texttt{hasProd\_f},
+\texttt{tprod\_f\_eq\_iInf}).}
+\texttt{HasProd\ f\ (}\ensuremath{\bigsqcap}\texttt{s\ :\ Finset\ ℕ,\ ∏\ i\ ∈\ s,\ f\ i)},
+and consequently
+\(\prod'\!_p f(p) \;=\; \inf_{s \in \mathrm{Finset}\,\mathbb{N}}\; \prod_{i \in s} f(i)\).
+\emph{Proof structure.} For primes \(p \ge 3\) put
+\(t := (p-1)^2 \ge 4\); then \(0 < 1 - t^{-1} \le 1\), and
+non-participating \(f\)-values are \(1\). Hence \(0 < f \le 1\)
+pointwise (\texttt{f\_pos}, \texttt{f\_le\_one}), the partial-product
+net is \textbf{antitone} under finset inclusion
+(\texttt{Finset.prod\_anti\_set\_of\_le\_one₀}) and bounded below by
+\(0\) (\texttt{Finset.prod\_nonneg}). Conditionally-complete order
+topology on \(\mathbb{R}\) (\texttt{tendsto\_atTop\_ciInf} --- plain
+\texttt{tendsto\_atTop\_iInf} is unavailable since \(\mathbb{R}\) is not
+a \texttt{CompleteLattice}) yields net convergence to the conditional
+infimum, and \texttt{HasProd.tprod\_eq} transfers it to \texttt{tprod}.
+\(\blacksquare\)
+
+\textbf{Theorem B (upper bracket; \texttt{tprod\_f\_le\_34}).} Via
+Theorem A,
+\(\prod'\! f = \inf_s \prod_{i\in s} f \le \prod_{i \in \{3\}} f = f(3) = 1 - \tfrac14 = \tfrac34\)
+(\texttt{ciInf\_le} at \(s = \{3\}\)). \(\blacksquare\)
+
+\textbf{Theorem C (lower bracket; \texttt{netP\_ge\_916},
+\texttt{tprod\_f\_ge\_916}).} \(\prod'\! f \ge \tfrac{9}{16}\). The
+formal chain, lemma by lemma (attribution follows the code, not a
+retelling):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{\texttt{bernoulli\_prod}.} \emph{For
+  \(a : \mathbb{N} \to \mathbb{R}\) with \(a_i \in [0,1]\) on the finite
+  set \(s\):} \(1 - \sum_{i \in s} a_i \le \prod_{i \in s} (1 - a_i)\).
+  Finset induction; the successor step is
+  \((1-A)(1-a) = 1 - A - a + Aa \ge 1 - A - a\) (\texttt{nlinarith},
+  given the product upper bound \(\prod (1-a_i) \le 1\) supplied by
+  \texttt{Finset.prod\_le\_one₀}).
+\item
+  \textbf{\texttt{telescoping\_Icc}.} \emph{For \(n \ge 2\):}
+  \(\sum_{j=2}^{n}\bigl(\tfrac{1}{j-1} - \tfrac1j\bigr) = 1 - \tfrac1n\)
+  --- induction on \(n = 2 + m\) with
+  \texttt{Finset.sum\_Icc\_succ\_top} and \texttt{abel}.
+\item
+  \textbf{\texttt{telescoping\_bound}.} \emph{For any finite \(J\) with
+  \(2 \le j\) on \(J\):}
+  \(\sum_{j \in J} \bigl(\tfrac{1}{j-1} - \tfrac1j\bigr) \le 1\). Proof:
+  monotone transfer of \(J\)'s sum into the interval sum over
+  \(Icc\;2\;m\) with \(m := \max' J\)
+  (\texttt{Finset.sum\_le\_sum\_of\_subset\_of\_nonneg}), then Step 2
+  with \(n = m\) and \(1 - \tfrac1m \le 1\).
+\item
+  \textbf{\texttt{tail\_bound}.} \emph{For every finite \(T\) of primes
+  \(p \ge 5\):} \(\sum_{p \in T} \frac{1}{(p-1)^2} \le \frac14\). The
+  map \(p \mapsto j_p := \frac{p-1}{2}\) is injective (from
+  \(2 j_p = p-1 = 2 j_q\) one must conclude \(p = q\) using the bounds
+  \(p, q \ge 5\); see §7, C5, for why bare \texttt{p-1\ =\ q-1} is not
+  enough in \(\mathbb{N}\)) into \(\{j \ge 2\}\), \((p-1)^2 = 4 j_p^2\),
+  and for each \(j \ge 2\),
+  \(\frac{1}{j^2} \le \frac{1}{j(j-1)} = \frac{1}{j-1} - \frac1j\)
+  (\texttt{div\_le\_div\_iff\_of\_pos\_left}, per-point
+  \texttt{Finset.sum\_le\_sum}). Then \texttt{Finset.sum\_image} (with
+  the injectivity hypothesis pinned first) transfers the sum to Step 3
+  and the prefactor \(\tfrac14\) gives the bound. \textbf{Note:} this is
+  the exact formalized content --- a \emph{uniform finite-set}
+  statement; the infinite \(\sum_p (p-1)^{-2}\) is never invoked (§7,
+  remark).
+\item
+  \textbf{\texttt{netP\_ge\_916}.} For any finite \(s\): first reduce to
+  the participating primes,
+  \(\prod_{p \in s} f(p) = \prod_{p \in s'} \bigl(1 - \frac{1}{(p-1)^2}\bigr)\)
+  where
+  \(s' := s.\mathrm{filter}\,(\lambda p.\; p.\mathrm{Prime} \wedge 3 \le p)\)
+  (the ite-collapse: pointwise \texttt{Finset.prod\_congr\ rfl} then
+  \texttt{←\ Finset.prod\_filter} at :402, followed by a second
+  \texttt{prod\_congr} congruence \texttt{hfeq} at :404). Now
+  \textbf{case-split on \(3 \in s'\)} (\texttt{by\_cases} at :410),
+  because the artifact's \(f(3) = \tfrac34\) factor exists only if \(3\)
+  participates:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{\(3 \in s'\):} peel it with \texttt{Finset.mul\_prod\_erase}
+    and bound the tail of primes \(\ge 5\) by Steps 1+4:
+    \(\prod_{s} f = \tfrac34 \prod_{p \in s' \setminus \{3\}} (1 - (p-1)^{-2}) \ge \tfrac34\bigl(1 - \sum_{p \in s'\setminus\{3\}} (p-1)^{-2}\bigr) \ge \tfrac34 \cdot \tfrac34 = \tfrac{9}{16}\).
+  \item
+    \emph{\(3 \notin s'\):} every prime factor is \(\ge 5\) and Steps
+    1+4 give
+    \(\prod_s f \ge 1 - \tfrac14 = \tfrac34 \ge \tfrac{9}{16}\). Passing
+    to the infimum (\texttt{le\_ciInf}) and Theorem A give
+    \texttt{tprod\_f\_ge\_916}, and positivity \texttt{tprod\_f\_pos}.
+    \(\blacksquare\)
+  \end{itemize}
+\end{enumerate}
+
+\hypertarget{the-twin-prime-constant-definition-amendment-fully-disclosed-and-results}{%
+\subsubsection{5.3 The twin prime constant: definition amendment (fully
+disclosed) and
+results}\label{the-twin-prime-constant-definition-amendment-fully-disclosed-and-results}}
+
+\textbf{The pre-change source} (\texttt{.work/TwinPrime.lean.bak},
+content at :152--162; the two-line \texttt{:=\ by} / \texttt{sorry}
+proof stubs re-flowed onto one line here) reads:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{/{-}{-} The twin prime constant defined via the Euler product. {-}/}
+\NormalTok{noncomputable def twinPrimeConstant : ℝ :=}
+\NormalTok{  ∏\textquotesingle{} p : ℕ, if p.Prime then if p ≥ 3 then (1 : ℝ) {-} 1 / ((p {-} 1 : ℝ) \^{} 2) else 1 else 1}
+
+\NormalTok{/{-}{-} The twin prime constant is positive. {-}/}
+\NormalTok{theorem twinPrimeConstant\_pos : 0 \textless{} twinPrimeConstant := by sorry}
+
+\NormalTok{/{-}{-} The twin prime constant is approximately 1.32032. {-}/}
+\NormalTok{theorem twinPrimeConstant\_approx : 0 \textless{} twinPrimeConstant := by sorry}
+\end{Highlighting}
+\end{Shaded}
+
+Under that definition the value is \(\Pi_2 \approx 0.6602\), and the
+stub
+\texttt{twinPrimeConstant\_gt\_one\ :\ 1\ \textless{}\ twinPrimeConstant}
+is \textbf{false}. Note the documentation was self-inconsistent at the
+baseline: the \texttt{approx} stub's docstring advertised
+``approximately 1.32032'' --- the \emph{normalized} value --- paired
+with a statement (\texttt{0\ \textless{}\ twinPrimeConstant}) that
+neither expresses an approximation nor matches the def's actual
+magnitude; while the def's own docstring claims nothing numerical.
+
+\textbf{The amendment.} The public definition now reads
+(\texttt{TwinPrime.lean:604–610}, docstring verbatim):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{/{-}{-} The twin prime constant, defined via the Euler product with the standard}
+\NormalTok{normalization \textasciigrave{}C₂ = 2 * ∏ (over primes p ≥ 3) of (1 {-} 1/(p{-}1)²)\textasciigrave{}, so that}
+\NormalTok{\textasciigrave{}C₂ ≈ 1.32032\textasciigrave{} as tabulated. (The factor 2 is part of the standard}
+\NormalTok{definition; without it the product below equals \textasciigrave{}C₂ / 2 ≈ 0.66016\textasciigrave{}.) {-}/}
+\NormalTok{noncomputable def twinPrimeConstant : ℝ :=}
+\NormalTok{  2 * ∏\textquotesingle{} p : ℕ, if p.Prime then if p ≥ 3 then (1 : ℝ) {-} 1 / ((p {-} 1 : ℝ) \^{} 2) else 1 else 1}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Why amendment over restatement.} Restating \texttt{gt\_one} as
+\(\tfrac12 < \texttt{twinPrimeConstant}\) (true of \(\Pi_2\)) was the
+alternative. We rejected it because (i) the name and docstring at stake
+are \emph{the twin prime constant}, whose standard tabulated value (with
+the factor 2; §2.3) is exactly what the project's documentation
+advertised, and (ii) downstream Hardy--Littlewood-style asymptotics pair
+\(\mathfrak{S}_{\{0,2\}}\) with \(C_2 = 2\Pi_2\), so the normalized
+object is the useful public API. A rename of the unnormalized def
+(e.g.~\texttt{twinPrimePi2}) is the other honest option; amending in
+place was chosen to keep the artifact's public name set stable.
+\textbf{Consumers must treat pre-amendment references as re-semanticked
+by a factor 2.} A bridge lemma (\texttt{euler\_prod\_eq\_f}, line 611,
+proved by \texttt{tprod\_congr} over the doubly-nested \texttt{ite})
+identifies the definitional product with \(\prod'\! f\), transferring
+Theorems A--C.
+
+\textbf{Theorem D (\texttt{twinPrimeConstant\_pos}).}
+\(C_2 = 2\prod'\! f \ge 2 \cdot \tfrac{9}{16} > 0\). \(\blacksquare\)
+
+\textbf{Theorem E (\texttt{twinPrimeConstant\_approx}; restated).}
+\(\tfrac98 \le C_2 \le \tfrac32\),
+i.e.~\([1.125,\; 1.5] \ni 1.32032\ldots\)
+(\(\Pi_2 \in [\tfrac{9}{16}, \tfrac34] = [0.5625, 0.75] \ni 0.66016\ldots\)).
+The original statement was \texttt{0\ \textless{}\ twinPrimeConstant}
+--- verbatim the content of Theorem D and unable to bear its
+``approximately 1.32032'' docstring; the restated form is the honest
+machine-checked content, obtained by multiplying Theorems B and C by 2
+(\texttt{mul\_le\_mul\_left}, \texttt{heq} in both directions). The
+theorem \emph{name} remains \texttt{…\_approx} though it proves a
+bracket; renaming to \texttt{…\_bracket} is recorded in §9 as a
+recommended follow-up. \(\blacksquare\)
+
+\textbf{Theorem F (\texttt{twinPrimeConstant\_lt\_two}).}
+\(C_2 \le \tfrac32 < 2\). \(\blacksquare\)
+
+\textbf{Theorem G (\texttt{twinPrimeConstant\_gt\_one}).}
+\(C_2 \ge 2 \cdot \tfrac{9}{16} = \tfrac98 > 1\). False under the
+pre-amendment definition; the amendment is the reason it becomes
+provable. \(\blacksquare\)
+
+\hypertarget{the-surrogate-singular-series-false-as-stated-counterexample-repaired-form}{%
+\subsubsection{5.4 The surrogate singular series: false-as-stated,
+counterexample, repaired
+form}\label{the-surrogate-singular-series-false-as-stated-counterexample-repaired-form}}
+
+The per-prime factor and product are \texttt{singularSeriesAtPrime}
+(\texttt{:675}) and \texttt{singularSeries} (\texttt{:690}), the 0/1
+model of §2.2.
+
+\textbf{Audit.} The original
+\texttt{singularSeries\_pos\ :\ ∀\ k\ h,\ 0\ \textless{}\ singularSeries\ k\ h}
+is \textbf{false}: take \(k = 2\), \(h = \langle 0, 1\rangle\). At
+\(p = 2\) the residues \(\{0 \bmod 2,\; 1 \bmod 2\} = \{0,1\}\) have
+cardinality \(2 = p\), the \(p = 2\) factor is \(0\), the product is
+\(0\), and \(0 < 0\) fails.
+
+\textbf{Theorem H (\texttt{singularSeries\_pos}; restated).} \emph{If
+\(h : \mathrm{Fin}\,k \to \mathbb{Z}\) is admissible, then
+\(0 < \texttt{singularSeries}\;k\;h\).} Indeed under
+\texttt{IsAdmissible\ k\ h} every factor is \(1\) --- for prime \(p\),
+admissibility is \(\nu_h(p) < p\), so the zero branch \(\nu_h(p) = p\)
+is excluded; non-primes are \(1\) by definition --- hence the product
+equals \(\prod'\! 1 = 1\) (\texttt{tprod\_congr} + \texttt{tprod\_one}),
+and \(0 < 1\). Positivity \textbf{follows from} admissibility; the
+converse holds on inspection of the definition and is easy (at \(k = 0\)
+both sides are trivially true, since the empty tuple is admissible and
+the series is \(1\)), but is \textbf{not formalized here}.
+\(\blacksquare\)
+
+\hypertarget{the-asymptotic-count-and-divergence-of-the-log-power-integral}{%
+\subsubsection{5.5 The asymptotic count and divergence of the log-power
+integral}\label{the-asymptotic-count-and-divergence-of-the-log-power-integral}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{noncomputable def asymptoticPrimeGapCount (k : ℕ) (h : Fin k → ℤ) (x : ℝ) : ℝ :=}
+\NormalTok{  singularSeries k h * ∫ t in (2 : ℝ)..x, 1 / (Real.log t) \^{} k}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Audit.} Without admissibility, divergence is false: §5.4's
+\(h = \langle 0, 1\rangle\) makes the surrogate \(0\) and the count
+identically \(0\).
+
+\textbf{Theorem I (\texttt{asymptoticPrimeGapCount\_grows}; restated).}
+\emph{If \(h\) is admissible, then
+\(x \mapsto \texttt{asymptoticPrimeGapCount}\;k\;h\;x\) tends to
+\(+\infty\) as \(x \to \infty\).} Under Theorem H the factor is \(1\),
+reducing the claim to Theorem J. \(\blacksquare\)
+
+\textbf{Theorem J (divergence; \texttt{log\_integral\_tendsto}).}
+\emph{For every \(k \in \mathbb{N}\):}
+\(\mathrm{Tendsto}\,\bigl(x \mapsto \int_2^x (\log t)^{-k}\,dt\bigr)\;\texttt{atTop}\;\texttt{atTop}\).
+\emph{Proof.} For \(k = 0\) the integrand is \(1\) and
+\(\int_2^x 1\,dt = x - 2\). For \(k \ge 1\): \texttt{log\_pow\_le}
+proves
+\[\log t \;\le\; k\, t^{1/k} \quad (t \ge 2) \quad\Longrightarrow\quad (\log t)^k \;\le\; k^k\, t\]
+from \(\log y \le y - 1\) at \(y = t^{1/k}\) with the
+\texttt{Real.log\_rpow}/\texttt{Real.rpow\_mul} bookkeeping (\(t > 0\)
+from \(t \ge 2\)). Pointwise comparison of integrands transfers through
+\texttt{intervalIntegral.integral\_mono\_on} (this tree's signature:
+\texttt{hab\ hf\ hg\ (h\ :\ ∀\ x\ ∈\ Icc\ a\ b,\ f\ x\ ≤\ g\ x)} with
+the section-variable prefix; the call site supplies four explicit
+arguments --- the shape that broke naïve applications). The elementary
+FTC bridge \texttt{integral\_eq\_sub\_of\_hasDerivAt} (this tree's
+two-hypothesis form, derivative fact required on \texttt{Set.uIcc})
+gives \(\int_2^x \frac{dt}{t} = \log x - \log 2 = \log\frac{x}{2}\)
+(\texttt{Real.log\_div}, numerator-nonzero argument first), yielding the
+explicit estimate
+\[\int_2^x \frac{dt}{(\log t)^k} \;\ge\; \frac{1}{k^k}\,\log\frac{x}{2} \qquad (x \ge 2)\]
+(\texttt{integral\_log\_pow\_ge}), and the squeeze to \texttt{atTop} is
+written directly in this tree's \(\exists\)-form of
+\texttt{Filter.tendsto\_atTop\_atTop}: a threshold comes from
+\texttt{Real.tendsto\_log\_atTop} composed with \(x \mapsto x/2\),
+extracted as a witness \(i\) (with \texttt{max\ i\ 2} guarding the
+domain and \texttt{max\_le\_iff} discharging it), and the cast mismatch
+is transported by
+\texttt{convert\ …\ using\ 1;\ simp\ only\ {[}Nat.cast\_add,\ Nat.cast\_one{]}};
+the \(k = 0\) branch evaluates the integral directly via
+\texttt{integral\_const}. \(\blacksquare\)
+
+\hypertarget{zhangboundedgap-proved-as-written-audited-as-vacuous}{%
+\subsubsection{\texorpdfstring{5.6 \texttt{zhangBoundedGap}: proved as
+written, audited as
+vacuous}{5.6 zhangBoundedGap: proved as written, audited as vacuous}}\label{zhangboundedgap-proved-as-written-audited-as-vacuous}}
+
+\textbf{The stated theorem (verbatim, Lean):}
+\texttt{∃\ N\ :\ ℕ,\ ∃ᶠ\ p\ in\ Filter.atTop,\ ∃\ q\ :\ ℕ,\ Nat.Prime\ q\ ∧\ p\ \textless{}\ q\ ∧\ q\ -\ p\ ≤\ N}
+
+\textbf{Theorem K (proved).} Take \(N = 1\). For any threshold \(a\),
+\texttt{Nat.exists\_infinite\_primes\ (a\ +\ 2)} (Mathlib's Euclid)
+yields a prime \(q \ge a + 2\); put \(p := q - 1 \ge a + 1\). Then
+\(p < q\), \(q - p = 1 \le N\), and \(p \ge a\) --- which is exactly
+\texttt{Filter.frequently\_atTop.mpr}'s witness obligation.
+\(\blacksquare\)
+
+\textbf{Audit.} As written the statement omits the two conjuncts that
+make bounded gaps a theorem: \(p\) is not required to be prime, and
+\(q\) need not be the prime \emph{after} \(p\). Its truth is thus a
+two-line corollary of the infinitude of primes --- no sieve input, and
+the proof above exhibits precisely that weakness (this observation is
+\emph{about} the statement; it is not itself a formalized
+metamathematical claim). The genuine statements are, for orientation:
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{twin prime conjecture (open):} there are frequently
+  (\texttt{atTop}) primes \(p\) with \(p+2\) prime --- in Lean notation,
+  \texttt{∃ᶠ\ p\ in\ atTop,\ Nat.Prime\ p\ ∧\ Nat.Prime\ (p\ +\ 2)};
+\item
+  \emph{bounded gaps (Zhang {[}3{]}; Maynard {[}4{]} with the joint
+  optimization {[}12{]}, \(N = 246\) as stated in {[}13, Thm 6{]}):}
+  some \(N \in \mathbb{N}\) satisfies
+  \texttt{∃ᶠ\ p\ in\ atTop,\ ∃\ q,\ Nat.Prime\ p\ ∧\ Nat.Prime\ q\ ∧\ p\ \textless{}\ q\ ∧\ q\ -\ p\ ≤\ N}
+  with \(p, q\) understood as consecutive primes in the standard
+  \(\liminf_{n} (p_{n+1} - p_n) \le N\) formulation.
+\end{itemize}
+
+Mathlib \texttt{v4.36.0} provides neither sieve weights nor
+equidistribution inputs (§2.5), so no Lean surrogate of the genuine
+theorem can be stated here; the artifact retains the trivial statement
+\emph{proved}, with a docstring recording this audit verbatim.
+
+\hypertarget{adjacent-artifacts-and-divergent-conventions-scope-disclosure}{%
+\subsubsection{5.7 Adjacent artifacts and divergent conventions (scope
+disclosure)}\label{adjacent-artifacts-and-divergent-conventions-scope-disclosure}}
+
+The project tree contains two further Lean files that
+\texttt{lake\ build} \textbf{does not compile} (lakefile target is only
+\texttt{lean\_lib\ TwinPrime}): \texttt{GPYSieve.lean} (97
+\texttt{sorry}; declares its \textbf{own} \texttt{IsAdmissible}
+\emph{and} a second, conflicting \texttt{twinPrimeConstant} at line 810,
+written with a structurally different product --- \texttt{→}-shaped
+\texttt{Prop} factors rather than the artifact's ites; being outside
+every build target, its exact elaboration behavior is unverified rather
+than known-malformed) and \texttt{SelbergSieveGPY.lean} (16
+\texttt{sorry}). This report concerns only \texttt{TwinPrime.lean}.
+Readers must know that the artifact's amended \(C_2\) \textbf{now
+disagrees by convention with \texttt{GPYSieve.lean}'s}, and that
+unifying these is an explicit open item, not an oversight hidden in this
+text.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{proof-architecture}{%
+\subsection{6. Proof architecture}\label{proof-architecture}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Layer 0 (admissibility):  isAdmissible\_\{zero,one,one\_const\}}
+\NormalTok{                          \{isAdmissible\_twin, isAdmissible\_shift\} → isAdmissible\_shifted\_twin}
+\NormalTok{                          (feeds Thms H and I via the \textasciigrave{}hadm\textasciigrave{} argument)}
+\NormalTok{Layer 1 (elementary):     bernoulli\_prod      telescoping\_Icc → telescoping\_bound}
+\NormalTok{                          → tail\_bound}
+\NormalTok{Layer 2 (products):       f\_pos, f\_le\_one → netP\_anti, netP\_bddBelow → hasProd\_f}
+\NormalTok{                          → tprod\_f\_eq\_iInf ; netP\_ge\_916 (needs tail\_bound)}
+\NormalTok{                          → tprod\_f\_\{le\_34, ge\_916, pos\}}
+\NormalTok{Layer 3 (results):        euler\_prod\_eq\_f → twinPrimeConstant\_\{pos,approx,lt\_two,gt\_one\}}
+\NormalTok{                          singularSeriesAtPrime\_eq\_one → singularSeries\_pos}
+\NormalTok{                          log\_pow\_le → integral\_log\_pow\_ge → log\_integral\_tendsto}
+\NormalTok{                                             ↘ asymptoticPrimeGapCount\_grows}
+\NormalTok{                          zhangBoundedGap  (independent: Nat.exists\_infinite\_primes)}
+\end{Highlighting}
+\end{Shaded}
+
+Arrows mean ``is used by'' (dependencies point upward, Layer 0 → Layer
+3). Formalization decisions worth naming:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Convergence by monotone nets, not series tests} --- the
+  shortest route through this tree's \texttt{HasProd} API (§2.4's
+  fallback trap demands it).
+\item
+  \textbf{The \texttt{filter}/\texttt{erase} split at \(p = 3\)} in
+  \texttt{netP\_ge\_916} uses \texttt{Finset.mul\_prod\_erase} after the
+  ite-collapse congruence, avoiding \texttt{insert}-shape unification
+  traps (§7.2, A13).
+\item
+  \textbf{Arithmetic certificates are usually lifted into fully-typed
+  \texttt{have}s} (e.g.~\texttt{tail\_bound}, \texttt{netP\_ge\_916},
+  \texttt{log\_pow\_le}) because tactics placed inside proof-term
+  arguments elaborate against unresolved metavariables; some inline
+  certificates remain where they demonstrably worked
+  (e.g.~\texttt{f\_pos} uses
+  \texttt{(inv\_le\_inv₀\ (by\ nlinarith)\ (by\ norm\_num))}).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{engineering-observations-for-lean-4-mathlib-v4.36.0}{%
+\subsection{7. Engineering observations for Lean 4 / Mathlib
+v4.36.0}\label{engineering-observations-for-lean-4-mathlib-v4.36.0}}
+
+This section records what actually tripped the development,
+\textbf{classified} rather than blamed on ``drift'' --- the pinned
+Mathlib \emph{is} the official tag \texttt{v4.36.0} (manifest rev
+\texttt{fc4f59e5…}). Evidence convention: \textbf{src} = located in the
+bundled checkout \texttt{.lake/packages/mathlib/} at the cited file:line
+(grep-re-runnable); \textbf{probe} = reproduced live on 2026-11-27 in
+\texttt{.work/err\_probes.lean} (captured output
+\texttt{.work/err\_probes\_out\_20261127.txt}) or the packaging probes
+\texttt{.work/axcheck\{,2,3\}.lean} (captured output
+\texttt{.work/axcheck\_outs\_20261127.txt}); \textbf{err} = author
+observation during development, not separately reproducible. The
+project's git repository has zero commits, so these \texttt{.work} files
+\emph{are} the evidence record.
+
+\hypertarget{lean-4-core-facts-import-independent}{%
+\subsubsection{7.1 Lean 4 core facts
+(import-independent)}\label{lean-4-core-facts-import-independent}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+observation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+evidence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+consequence used
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C1 & one module per \texttt{import} line (no Lean-3-style multi-module
+lines) & src (Lean 4 syntax) & 8 single-module import lines \\
+C2 & declaration-modifier order is parse-enforced:
+\texttt{noncomputable\ private\ def} fails with ``unexpected token
+`private'\,'', \texttt{private\ noncomputable\ def} parses & probe P2 &
+applied file-wide \\
+C3 & division on \texttt{ℝ} is noncomputable ⇒ any \texttt{def} using it
+needs \texttt{noncomputable} & src (kernel error class) & all
+\texttt{ℝ}-valued defs marked \\
+C4 & in a nested-ite \texttt{show} over \texttt{tprod}, a trailing
+\texttt{\textgreater{}\ 0} ended up elaborated \emph{inside} the product
+body, provoking absurd class goals (\texttt{CommMonoid\ Prop}). Caveat:
+minimal probe P5 shows plain
+\texttt{∏\textquotesingle{}\ p\ :\ ℕ,\ (ℝ-valued\ ite)\ \textgreater{}\ 0}
+parses with \texttt{\textgreater{}} \textbf{outside} (elaborates to type
+\texttt{Prop} cleanly) --- the absorption is context-dependent, not a
+bare scope rule & err (P5 partial) & always parenthesize \texttt{tprod}
+operands in relational goals \\
+C5 & \(\mathbb{N}\)-truncated subtraction: \(0 - 1 = 1 - 1 = 0\), so
+\(p - 1 = q - 1 \not\Rightarrow p = q\); \texttt{omega} is sound and
+must fail & src (semantics) & carry \(5 \le p, 5 \le q\) in
+\texttt{tail\_bound}'s injectivity \\
+C6 & \texttt{omega} rejects hypothesis-list syntax:
+\texttt{omega\ {[}h{]}} yields ``could not prove the goal'' \emph{then}
+``unexpected token `{[}'\,''; call bare after \texttt{have}-ing linear
+bounds & probe P1 & applied in §5.1 proofs \\
+C7 & \texttt{linarith} treats \texttt{min}/\texttt{max} as opaque atoms;
+\texttt{omega} \textbf{can} see through them (probe P3:
+\texttt{min\ 2\ x\ =\ 2\ ⊢\ 2\ ≤\ x} --- omega ✓, linarith ✗) & probe P3
+& rewrite \texttt{min\ 2\ x} via \texttt{min\_eq\_left} before
+\texttt{linarith} (as \texttt{integral\_log\_pow\_ge} does) \\
+C8 & \texttt{↑(m+1)} and \texttt{↑m\ +\ 1} (variable \texttt{m}) are
+provably equal (\texttt{Nat.cast\_add}) but \textbf{not defeq} ---
+\texttt{rfl} is rejected; route via
+\texttt{simp\ only\ {[}Nat.cast\_add,\ Nat.cast\_one{]}} or
+\texttt{convert\ …\ using\ 1} & probe P4 & used at
+\texttt{integral\_log\_pow\_ge}'s final step \\
+\end{longtable}
+
+\hypertarget{mathlib-v4.36.0-api-facts-current-tree-signaturesnames-src-verified-where-noted}{%
+\subsubsection{7.2 Mathlib v4.36.0 API facts (current-tree
+signatures/names; src-verified where
+noted)}\label{mathlib-v4.36.0-api-facts-current-tree-signaturesnames-src-verified-where-noted}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+observation (verified vs bundled tree)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+resolution adopted
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1 &
+\texttt{Finset.mem\_erase\ :\ a\ ∈\ s.erase\ b\ ↔\ a\ ≠\ b\ ∧\ a\ ∈\ s}
+--- conjunct order opposite older docs (src
+\texttt{Data/Finset/Erase.lean:56}) & destructure
+\texttt{⟨hne,\ hmem⟩} \\
+A2 & \texttt{Finset.not\_mem\_erase} absent from the tree;
+\texttt{Finset.mul\_prod\_erase} present (src
+\texttt{Algebra/BigOperators/Group/Finset/Basic.lean:773}) & membership
+avoided entirely \\
+A3 & \texttt{Finset.mem\_filter} exposes \texttt{(a\ ∈\ s,\ P\ a)} with
+\(P\) itself an \texttt{∧} & double destructure \\
+A4 & \texttt{Finset.prod\_filter} takes \texttt{{[}DecidablePred\ p{]}},
+no hypothesis slot (same file, :333) & ite-collapse congruence +
+\texttt{←\ prod\_filter} \\
+A5 & \texttt{div\_le\_div\_iff} (all-positive hypothesis form) absent
+from the tree; \texttt{div\_le\_div\_iff\_of\_pos\_left} present (src
+\texttt{Algebra/Order/GroupWithZero/Basic.lean:1277}) & used with
+positive left prefactor \\
+A6 & \texttt{Real.log\_ne\_zero\_of\_pos\_of\_one\_lt} absent (src: no
+grep hit in bundled tree) & \texttt{ne\_of\_gt\ (Real.log\_pos\ …)} +
+\texttt{pow\_ne\_zero} \\
+A7 & \texttt{Finset.prod\_le\_one} exists but demands a
+\texttt{MulLeftMono} instance that does not synthesize over
+\(\mathbb{R}\) in this configuration (src
+\texttt{Algebra/Order/BigOperators/Group/Finset.lean:175}); the
+GroupWithZero variant \texttt{Finset.prod\_le\_one₀} does (src
+\texttt{…/GroupWithZero/Finset.lean:142}) & \texttt{prod\_le\_one₀}
+throughout (corrects an earlier draft's ``absent'' claim) \\
+A8 & \texttt{Real.rpow\_natCast} (camelCase) is the current name;
+\texttt{Real.rpow\_nat\_cast} no longer exists &
+\texttt{←\ Real.rpow\_natCast} \\
+A9 & \texttt{Finset.sum\_image}/\texttt{prod\_image} take
+\texttt{Set.InjOn} as the first explicit argument with \texttt{f}
+auto-bound & pinned \texttt{f\ :=} exact terms,
+e.g.~\texttt{(Finset.sum\_image\ (f\ :=\ …)\ hinj).symm} \\
+A10 & interval-integral API: pointwise comparison is
+\texttt{intervalIntegral.integral\_mono\_on} with section variables and
+the pointwise hypothesis beside \texttt{hab\ hf\ hg} (src
+\texttt{Analysis/…/IntervalIntegral/Basic.lean:1435});
+\texttt{integral\_eq\_sub\_of\_hasDerivAt} is a two-hypothesis lemma
+requiring the derivative fact over \texttt{Set.uIcc} (src
+\texttt{…/IntervalIntegral/FundThmCalculus.lean:1148}) & §5.5's FTC
+bridge built to those shapes \\
+A11 & err (dev observation, not re-probed):
+\texttt{Filter.tendsto\_atTop\_atTop}'s proof content here behaved as
+the \(\exists\,i,\ \forall a \ge i,\ b \le f(a)\) form (dot-accessors
+worked on it; the \texttt{∀ᶠ} rewriting path did not) & §5.5's squeeze
+written directly in that form \\
+A12 & module homes differ from older docs: tprod/\texttt{HasProd} live
+in \texttt{Mathlib.Topology.Algebra.InfiniteSum.Defs};
+\texttt{Mathlib.Analysis.NormedGroup.InfiniteSum.Basic} is not a module
+in this tree; \texttt{Nat.Prime} lemmas come from
+\texttt{Mathlib.Data.Nat.Prime.Basic} & import block chosen
+accordingly \\
+A13 & err (dev observation; mechanism not chased further):
+\texttt{(Finset.prod\_insert\ hi).symm} fails to unify the auto-bound
+\texttt{f} from expected-type propagation in this file's context;
+pinning \texttt{f\ :=\ fun\ j\ :\ ℕ\ =\textgreater{}\ (1\ -\ a\ j)}
+fixes it & pinned form used \\
+A14 & probe (P6): a file with one \texttt{sorry} theorem emits the build
+warning \texttt{declaration\ uses\ sorry} \textbf{and simultaneously}
+prints ``Declarations are sorry-free!'' from \texttt{\#print\ sorries} &
+sorry accounting done via build transcript only \\
+\end{longtable}
+
+\hypertarget{import-scope-effects-not-api-changes}{%
+\subsubsection{7.3 Import-scope effects (not API
+changes)}\label{import-scope-effects-not-api-changes}}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{intervalIntegral.integral\_one\_div\_of\_pos} \textbf{exists}
+  in the pinned tree
+  (\texttt{Analysis/SpecialFunctions/Integrals/Basic.lean:229}) but its
+  module is outside the artifact's 8-line import closure; the hand-built
+  FTC bridge (§5.5) is a choice, not a library gap.
+\item
+  The dev file \texttt{.work/twconst\_work.lean} uses
+  \texttt{import\ Mathlib} (root, transitively complete) while the
+  shipped artifact uses the 8 precise modules --- a
+  line-number-discipline measure from the sorry-pinning phase (§8.4);
+  the §7.2 facts are import-independent.
+\end{itemize}
+
+\hypertarget{a-packaging-observation-unresolved}{%
+\subsubsection{7.4 A packaging observation
+(unresolved)}\label{a-packaging-observation-unresolved}}
+
+With a bare \texttt{module} header \textbf{plus} an explicit
+\texttt{namespace\ TwinPrime} of the same name,
+\texttt{import\ TwinPrime} from a sibling file loads without error, yet
+no tested name form resolves --- bare (\texttt{IsAdmissible}),
+module-qualified (\texttt{TwinPrime.IsAdmissible},
+\texttt{TwinPrime.twinPrimeConstant\_pos}), and namespace-doubled
+(\texttt{TwinPrime.TwinPrime.IsAdmissible}) --- all
+\texttt{unknownIdentifier} (probe files \texttt{.work/axcheck*.lean};
+captured 2026-11-27 outputs in
+\texttt{.work/axcheck\_outs\_20261127.txt}). Auditing an in-namespace
+scratch copy instead, \texttt{\#print\ axioms} reports the internally
+qualified name \texttt{…axdump2.0.TwinPrime.…} --- i.e.~the
+auto-namespacing of a bare \texttt{module} plus the numeral segment
+produce externally unaddressable names. No working cross-file resolution
+was found; all audits in this report are therefore done \emph{inside} a
+copy of the file (Appendix B). For any follow-on work: name the module
+header explicitly or drop the redundant \texttt{namespace}, then verify
+cross-file accessibility. (This observation, unlike the C/A tables,
+explains why Appendix B has the shape it does.)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{verification-and-reproducibility}{%
+\subsection{8. Verification and
+reproducibility}\label{verification-and-reproducibility}}
+
+\hypertarget{commands}{%
+\subsubsection{8.1 Commands}\label{commands}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ lean\_projects/twin\_prime}
+\ExtensionTok{elan}\NormalTok{ run leanprover/lean4:v4.36.0 lake env lean TwinPrime.lean   }\CommentTok{\# single{-}file check}
+\ExtensionTok{elan}\NormalTok{ run leanprover/lean4:v4.36.0 lake build                     }\CommentTok{\# full build}
+\FunctionTok{grep} \AttributeTok{{-}c}\NormalTok{ sorry TwinPrime.lean                                     }\CommentTok{\# → 0}
+\FunctionTok{sha256sum}\NormalTok{ TwinPrime.lean                                         }\CommentTok{\# header hash}
+\ExtensionTok{elan}\NormalTok{ run leanprover/lean4:v4.36.0 lake env lean .work/err\_probes.lean   }\CommentTok{\# re{-}run §7 probes}
+\ExtensionTok{elan}\NormalTok{ run leanprover/lean4:v4.36.0 lake env lean .work/axcheck.lean      }\CommentTok{\# re{-}run §7.4 probe}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{build-transcript-genuine-stdout-complete-7-line-capture-in-.workbuild_transcript_full_20261127.txt}{%
+\subsubsection{\texorpdfstring{8.2 Build transcript (genuine stdout;
+complete 7-line capture in
+\texttt{.work/build\_transcript\_full\_20261127.txt})}{8.2 Build transcript (genuine stdout; complete 7-line capture in .work/build\_transcript\_full\_20261127.txt)}}\label{build-transcript-genuine-stdout-complete-7-line-capture-in-.workbuild_transcript_full_20261127.txt}}
+
+The capture has warm cache (Mathlib oleans present in \texttt{.lake/};
+only the TwinPrime module's olean/ir were deleted first), so the 1.6 s
+covers the artifact module alone and lake's job count (7080) counts the
+dependency graph, not a from-scratch rebuild. The elan toolchain was
+fetched into a scratch \texttt{HOME} during the run --- hence the two
+\texttt{info:} lines, quoted as-is below. The artifact hash is re-stated
+inside the transcript to prove the input is the one under audit. Full
+file contents:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\# cold recompile transcript, 2026{-}11{-}27T04:30:46{-}08:00, artifact:}
+\NormalTok{f27df0cac226c1a7f16a5057d2d7f6f49b5f22b2018aab10acf7c877be7ae90e  TwinPrime.lean}
+\NormalTok{info: downloading https://releases.lean{-}lang.org/lean4/v4.36.0/lean{-}4.36.0{-}linux.tar.zst}
+\NormalTok{info: installing /tmp/.elan/toolchains/leanprover{-}{-}lean4{-}{-}{-}v4.36.0}
+\NormalTok{✔ [7078/7080] Built TwinPrime (1.6s)}
+\NormalTok{Build completed successfully (7080 jobs).}
+\NormalTok{exit\_code=0}
+\end{Highlighting}
+\end{Shaded}
+
+(A \texttt{TOTAL\_LINES=7} harness footer also sits in the file after
+\texttt{exit\_code=0}.) Zero \texttt{warning:} lines appear anywhere in
+the capture (grep-verified), and
+\texttt{grep\ -c\ sorry\ TwinPrime.lean} returns 0.
+
+\hypertarget{axiom-audit}{%
+\subsubsection{8.3 Axiom audit}\label{axiom-audit}}
+
+\texttt{\#print\ axioms} for all 13 public theorems returns uniformly:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{depends on axioms: [propext, Classical.choice, Quot.sound]}
+\end{Highlighting}
+\end{Shaded}
+
+--- the standard foundation of Lean's mathematics.
+\texttt{Classical.choice} enters through Mathlib's analysis/order
+infrastructure and \texttt{classical} blocks in this file (e.g.~in
+\texttt{netP\_ge\_916}), not through any artifact-local axiom. Whether
+the bracket theorems are provable \emph{without} choice (e.g.~a
+constructive value for the \texttt{ciInf} of a bounded-below antitone
+net) is left open.
+
+\hypertarget{sorry-policy-history}{%
+\subsubsection{8.4 Sorry-policy history}\label{sorry-policy-history}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+sorry sites
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+build outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+commissioned baseline & 10 (pinned 22/26/30 + tail 158--202) & green, 10
+warnings \\
+after tail elimination & 3, exactly at pinned 22/26/30 & green, 3
+warnings \\
+after authorized course correction & \textbf{0} & \textbf{green, 0
+warnings} \\
+\end{longtable}
+
+The middle row's constraint --- warnings exactly at the pinned
+declaration lines --- motivated the import-block re-partition discipline
+(§7.1 C1; no declaration line numbers shifted).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{limitations-overclaims-guarded-and-naming-hygiene}{%
+\subsection{9. Limitations, overclaims guarded, and naming
+hygiene}\label{limitations-overclaims-guarded-and-naming-hygiene}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{The conjecture is untouched.} The artifact formalizes
+  definitions, estimates, and elementary divergence only.
+\item
+  \textbf{The surrogate singular series carries no magnitudes} (§2.2);
+  no theorem links it to \(\mathfrak{S}\), and its name is an overload
+  of the classical term (see item 6).
+\item
+  \textbf{The public bracket is \(\tfrac98 \le C_2 \le \tfrac32\)}; the
+  tighter \(\Pi_2\)-bracket is private (see item 7).
+\item
+  \textbf{\texttt{zhangBoundedGap} is the trivial statement}, proved as
+  such, with the audit in its docstring and §5.6; it is emphatically not
+  Zhang's theorem.
+\item
+  \textbf{\texttt{twinPrimeConstant} was re-semanticked by a factor 2}
+  (§5.3): downstream code must be re-audited; \texttt{GPYSieve.lean}'s
+  divergent def (§5.7) is a live instance. Also
+  \texttt{IsAdmissible\ 0\ h} is vacuously true --- the empty tuple is
+  ``admissible'' under the definition, and downstream readers should
+  know.
+\item
+  \textbf{Naming hygiene:} \texttt{twinPrimeConstant\_approx} proves a
+  bracket, not an approximation; \texttt{singularSeries*} name a 0/1
+  obstruction indicator. We kept names stable (minimal-diff discipline)
+  and recommend, in a follow-up revision:
+  \texttt{twinPrimeConstant\_bracket}, \texttt{localObstructionSeries*}
+  (or similar), plus a reconciliation PR against \texttt{GPYSieve.lean}.
+\item
+  \textbf{Public-accessor gap:} \texttt{tprod\_f\_\{ge\_916,\ le\_34\}}
+  and \texttt{log\_integral\_tendsto} are private; exposing them is a
+  one-line-each follow-up.
+\item
+  \textbf{Digits of \(C_2\)} are cited from {[}8, 9{]} for orientation;
+  all formal results are rational-endpoint inequalities independent of
+  them. Tightening the bracket (say to \([1.32, 1.33]\)) is future work:
+  head primes by computation + the now-formalized tail machinery.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{conclusions}{%
+\subsection{10. Conclusions}\label{conclusions}}
+
+Against the mandate --- convert every tail stub into a theorem or an
+honest restatement, silently mutating nothing --- the artifact is
+complete: \textbf{ten \texttt{sorry}s discharged (last three per
+explicit authorization), green zero-warning build, 13 public theorems on
+the three standard axioms.} The mathematical core is the self-contained
+rational bracket for the twin prime Euler product and the log-integral
+divergence, both carried by elementary machinery formalized here
+end-to-end. One named corollary of the bracket: under the normalization
+of Maynard's survey {[}13{]}, whose Conjecture 2 constant is
+definitionally the artifact's \(C_2\), the artifact's Theorem E
+machine-verifies the enclosure \(\tfrac98 \le S \le \tfrac32\) of the
+constant in the quantitative twin prime conjecture --- the constant, not
+the conjecture, which remains open (§2.3). The audit layer is, in our
+judgment, as valuable as the proofs: three stubs were false as stated,
+one was a duplicate, one rested on a definition that contradicted its
+own advertised constant, and one ``Zhang theorem'' proved to be Euclid
+in a trench coat. Natural next steps, in priority order: public
+accessors for the private brackets; rename/discipline pass over §9's
+names; reconcile with \texttt{GPYSieve.lean}; replace the 0/1 surrogate
+with the true singular-series product (the \texttt{HasProd} framework
+built here applies nearly verbatim); then, past this project's scope,
+Bombieri--Vinogradov-scale analysis.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{references}{%
+\subsection{References}\label{references}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  G. H. Hardy and J. E. Littlewood, \emph{Some problems of `Partitio
+  numerorum'; III: On the expression of a number as a sum of primes},
+  Trans. Amer. Math. Soc. \textbf{22} (1921), 1--55. Cited: §1.1.
+\item
+  D. A. Goldston, J. Pintz, and C. Y. Yildirim, \emph{Primes in tuples
+  I}, Ann. of Math. \textbf{170} (2009), 819--862. Cited: §2.5 (sieve
+  context).
+\item
+  Y. Zhang, \emph{Bounded gaps between primes}, Ann. of Math.
+  \textbf{179} (2014), 1127--1174. Cited: §1.1, §5.6.
+\item
+  J. Maynard, \emph{Small gaps between primes}, Ann. of Math.
+  \textbf{181} (2015), 383--413. Cited: §1.1, §5.6 (method behind 246;
+  the joint numerical optimization is {[}12{]}, and the resulting 246
+  bound is stated in {[}13{]}).
+\item
+  V. Eberhard, G. Filipi, and S. Thomas, \emph{Formulating the prime
+  number theorem in Lean} (ITP 2024). Cited: §2.5.
+\item
+  J. Avigad, E. Cruz, G. Filipi, K. Kapulkin, J. Mainard, A. Viatour
+  (author list to verify), \emph{A synthetic self-contained proof of the
+  prime number theorem for arithmetic progressions} (2024). Cited: §2.5.
+\item
+  H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory
+  I. Classical Theory}, Cambridge Univ. Press, 2007. Cited: §1.1, §2.3
+  (singular series conventions).
+\item
+  R. K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed.,
+  Springer, 2004, Ch. A1 (twin primes; constant tabulated). Cited: §2.3.
+\item
+  C. K. Caldwell, \emph{The Prime Pages}, entry ``Twin Prime Constant''
+  (\texttt{primes.utm.edu}). Cited: §2.3 (tabulated digits; page name to
+  verify).
+\item
+  The Mathlib Community, \emph{Mathlib4}, git tag \texttt{v4.36.0}, rev
+  \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}; API docs at
+  \texttt{leanprover-community.github.io/mathlib4\_docs}. Cited: §2.4,
+  §3, §7.
+\item
+  The Lean Community, \emph{Lean 4} theorem prover, toolchain
+  \texttt{leanprover/lean4:v4.36.0}, \texttt{lean-lang.org}. Cited: §3.
+\item
+  D. H. J. Polymath, \emph{Variants of the Selberg sieve, and bounded
+  intervals containing many primes}, Res. Math. Sci. \textbf{1} (2014),
+  Art. 12, 83 pp.~(the Polymath8b joint optimization that fixes the
+  numerical bound at 246; citation verified against the bibliography of
+  {[}13, ref. 59{]}). Cited: §1.1, §5.6.
+\item
+  J. Maynard, \emph{On the Twin Prime Conjecture}, arXiv:1910.14674v1
+  {[}math.NT{]}, 2019 --- survey; Theorem 6 states the 246 bound as
+  ``infinitely many pairs \((p_1, p_2)\) of distinct primes with
+  \(|p_1 - p_2| \le 246\)'', and Conjecture 2's constant
+  \(S = 2\prod_{p\ge3}(1-(p-1)^{-2})\) coincides with the artifact's
+  \(C_2\) (§2.3). Copy consulted:
+  \texttt{on\_the\_twin\_prime\_conjecture\_1910.14674v1.pdf} in the
+  project root. Cited: §1.1, §2.3, §5.6, §10.
+\end{enumerate}
+
+\emph{(References are for mathematical context and conventions; no
+external computational input feeds any formal result. Volume/page/author
+details are quoted from memory of the literature and flagged where to
+re-verify.)}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{appendix-a-declaration-inventory-convention-start-line-of-each-declaration}{%
+\subsection{\texorpdfstring{Appendix A --- Declaration inventory
+(convention: \textbf{start line} of each
+declaration)}{Appendix A --- Declaration inventory (convention: start line of each declaration)}}\label{appendix-a-declaration-inventory-convention-start-line-of-each-declaration}}
+
+Public defs: \texttt{IsAdmissible} (18), \texttt{twinPrimeConstant}
+(608), \texttt{singularSeriesAtPrime} (675), \texttt{singularSeries}
+(690), \texttt{asymptoticPrimeGapCount} (708).
+
+\begin{longtable}[]{@{}rll@{}}
+\toprule\noalign{}
+start & declaration & visibility \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+22 & \texttt{isAdmissible\_zero} & public theorem \\
+56 & \texttt{isAdmissible\_one} & public theorem \\
+59 & \texttt{isAdmissible\_one\_const} & public theorem \\
+83 & \texttt{isAdmissible\_twin} & public theorem \\
+116 & \texttt{isAdmissible\_shift} & public theorem \\
+179 & \texttt{isAdmissible\_shifted\_twin} & public theorem \\
+199 & \texttt{f} & private def \\
+202 & \texttt{f\_pos} & private lemma \\
+217 & \texttt{f\_le\_one} & private lemma \\
+226 & \texttt{netP\_anti} & private lemma \\
+230 & \texttt{netP\_bddBelow} & private lemma \\
+236 & \texttt{hasProd\_f} & private lemma (Thm A) \\
+239 & \texttt{tprod\_f\_eq\_iInf} & private lemma (Thm A) \\
+242 & \texttt{tprod\_f\_le\_34} & private lemma (Thm B) \\
+251 & \texttt{aq} & private def \\
+254 & \texttt{bernoulli\_prod} & private lemma \\
+276 & \texttt{telescoping\_Icc} & private lemma \\
+294 & \texttt{telescoping\_bound} & private lemma \\
+319 & \texttt{tail\_bound} & private lemma \\
+393 & \texttt{netP\_ge\_916} & private lemma (Thm C) \\
+481 & \texttt{tprod\_f\_ge\_916} & private lemma (Thm C) \\
+486 & \texttt{tprod\_f\_pos} & private lemma (corollary of Thm C) \\
+491 & \texttt{log\_pow\_le} & private lemma \\
+519 & \texttt{integral\_log\_pow\_ge} & private lemma \\
+575 & \texttt{log\_integral\_tendsto} & private lemma (Thm J) \\
+611 & \texttt{euler\_prod\_eq\_f} & private lemma \\
+622 & \texttt{twinPrimeConstant\_pos} & public theorem (Thm D) \\
+637 & \texttt{twinPrimeConstant\_approx} & public theorem (Thm E) \\
+652 & \texttt{twinPrimeConstant\_lt\_two} & public theorem (Thm F) \\
+661 & \texttt{twinPrimeConstant\_gt\_one} & public theorem (Thm G) \\
+681 & \texttt{singularSeriesAtPrime\_eq\_one} & private lemma \\
+699 & \texttt{singularSeries\_pos} & public theorem (Thm H) \\
+718 & \texttt{asymptoticPrimeGapCount\_grows} & public theorem (Thm
+I) \\
+742 & \texttt{zhangBoundedGap} & public theorem (Thm K) \\
+\end{longtable}
+
+\hypertarget{appendix-b-reproducing-the-axiom-audit-exact-recipe}{%
+\subsection{Appendix B --- Reproducing the axiom audit (exact
+recipe)}\label{appendix-b-reproducing-the-axiom-audit-exact-recipe}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cp}\NormalTok{ TwinPrime.lean .work/axdump2.lean}
+\FunctionTok{cat} \OperatorTok{\textgreater{}\textgreater{}}\NormalTok{ .work/axdump2.lean }\OperatorTok{\textless{}\textless{}\textquotesingle{}EOF\textquotesingle{}}
+\StringTok{\#print axioms isAdmissible\_zero}
+\StringTok{\#print axioms isAdmissible\_one}
+\StringTok{\#print axioms isAdmissible\_one\_const}
+\StringTok{\#print axioms isAdmissible\_twin}
+\StringTok{\#print axioms isAdmissible\_shift}
+\StringTok{\#print axioms isAdmissible\_shifted\_twin}
+\StringTok{\#print axioms twinPrimeConstant\_pos}
+\StringTok{\#print axioms twinPrimeConstant\_approx}
+\StringTok{\#print axioms twinPrimeConstant\_lt\_two}
+\StringTok{\#print axioms twinPrimeConstant\_gt\_one}
+\StringTok{\#print axioms singularSeries\_pos}
+\StringTok{\#print axioms asymptoticPrimeGapCount\_grows}
+\StringTok{\#print axioms zhangBoundedGap}
+\OperatorTok{EOF}
+\ExtensionTok{elan}\NormalTok{ run leanprover/lean4:v4.36.0 lake env lean .work/axdump2.lean}
+\CommentTok{\# output (13×):}
+\CommentTok{\#   \textquotesingle{}...TwinPrime.\textless{}name\textgreater{}\textquotesingle{} depends on axioms: [propext, Classical.choice, Quot.sound]}
+\end{Highlighting}
+\end{Shaded}
+
+The copy-in-namespace form is required by the packaging observation
+§7.4. A re-verification script for §7's source claims (16 micro-files,
+one claim each, compiled under \texttt{import\ Mathlib} and under the
+artifact's import block) is a recorded follow-up, not yet executed; each
+§7.2 ``src'' row already cites the bundled file:line to \texttt{grep}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\emph{Every claim in this report that is marked formal is checkable by
+re-running §8.1 and Appendix B against the artifact hash in the header.}
+
+\end{document}

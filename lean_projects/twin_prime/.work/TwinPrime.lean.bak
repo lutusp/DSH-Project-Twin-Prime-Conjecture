@@ -1,0 +1,202 @@
+module
+-- Twin Prime Conjecture project
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Image
+import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Fin.Basic
+import Mathlib.Tactic
+import Mathlib.Data.Int.ModEq
+import Mathlib.Data.Int.DivMod
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+open Nat Finset
+
+namespace TwinPrime
+
+/-- A tuple h : Fin k → ℤ is admissible if for every prime p,
+    the image of h mod p has cardinality strictly less than p. -/
+def IsAdmissible (k : ℕ) (h : Fin k → ℤ) : Prop :=
+  ∀ p : ℕ, Nat.Prime p → (univ.image (fun i : Fin k => (h i) % (p : ℤ))).card < (p : ℕ)
+
+/-- The zero tuple {0, ..., 0} is admissible for any k. -/
+theorem isAdmissible_zero (k : ℕ) : IsAdmissible k (fun _ : Fin k => 0) := by
+  sorry
+
+/-- The one-element tuple {0} is admissible. -/
+theorem isAdmissible_one : IsAdmissible 1 (fun _ : Fin 1 => 0) := by
+  sorry
+
+/-- The one-element tuple {c} is admissible for any integer c. -/
+theorem isAdmissible_one_const (c : ℤ) : IsAdmissible 1 (fun _ : Fin 1 => c) := by
+  sorry
+
+/-!
+### The twin prime tuple {0, 2} and its shifts
+-/
+
+/-- The tuple {0, 2} is admissible (this is the twin prime tuple). -/
+theorem isAdmissible_twin : IsAdmissible 2 (fun i : Fin 2 =>
+  if i = 0 then 0 else 2) := by
+  intro p hp
+  dsimp only
+  by_cases h2 : p = 2
+  · -- p = 2: the image is {0}, so card = 1 < 2.
+    subst h2
+    have im : (univ : Finset (Fin 2)).image
+        (fun i : Fin 2 => (if i = 0 then (0 : ℤ) else 2) % ((2 : ℕ) : ℤ)) = ({0} : Finset ℤ) := by
+      apply Finset.ext
+      intro z
+      simp only [Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_singleton]
+      constructor
+      · rintro ⟨i, rfl⟩
+        by_cases hz : i = 0
+        · rw [ite_eq_left hz]
+          norm_num
+        · rw [ite_eq_right hz]
+          norm_num
+      · rintro rfl
+        exact ⟨0, by decide⟩
+    rw [im]
+    norm_num
+  · -- p ≠ 2, so p ≥ 3: the image has at most 2 elements, hence card < p.
+    have hle : #(univ.image (fun i : Fin 2 => (if i = 0 then (0 : ℤ) else 2) % (p : ℤ))) ≤ 2 := by
+      calc _ ≤ #(univ : Finset (Fin 2)) := Finset.card_image_le
+        _ = 2 := by simp
+    have h2le : 2 ≤ p := hp.two_le
+    have h3 : 3 ≤ p := by omega
+    exact calc _ ≤ 2 := hle
+      _ < p := by omega
+
+/-- A shift of an admissible tuple is admissible. -/
+theorem isAdmissible_shift {k : ℕ} {h : Fin k → ℤ} (hadm : IsAdmissible k h) (s : ℤ) :
+    IsAdmissible k (fun i => h i + s) := by
+  intro p hp
+  dsimp only
+  have pZ : (p : ℤ) ≠ 0 := by exact_mod_cast hp.ne_zero
+  have pI : 0 < (p : ℤ) := by exact_mod_cast hp.pos
+  -- The remainder modulo p always lies in [0, p).
+  have lt_abs : ∀ y : ℤ, y % (p : ℤ) < (p : ℤ) := by
+    intro y
+    have hlt := Int.emod_lt_abs y pZ
+    rw [abs_of_pos pI] at hlt
+    exact hlt
+  -- The map x ↦ (x + s) % p is injective on [0, p) ∩ ℤ.
+  have hcancel : ∀ x1 x2 : ℤ, (fun x : ℤ => (x + s) % (p : ℤ)) x1 =
+      (fun x : ℤ => (x + s) % (p : ℤ)) x2 →
+      0 ≤ x1 → x1 < (p : ℤ) → 0 ≤ x2 → x2 < (p : ℤ) → x1 = x2 := by
+    intro x1 x2 hy h1a h1b h2a h2b
+    have hc : x1 + s ≡ x2 + s [ZMOD (p : ℤ)] := hy
+    have hdvd : (p : ℤ) ∣ x2 - x1 := by
+      rw [Int.modEq_iff_dvd] at hc
+      simpa [add_sub_add_right_eq_sub] using hc
+    have habs : |x2 - x1| < (p : ℤ) := abs_lt.mpr ⟨by linarith, by linarith⟩
+    have hz : x2 - x1 = 0 := Int.eq_zero_of_abs_lt_dvd hdvd habs
+    linarith
+  -- Reduction: (a + s) % p = (a % p + s) % p, by congruence.
+  have red : ∀ a : ℤ, (a + s) % (p : ℤ) = (a % (p : ℤ) + s) % (p : ℤ) := by
+    intro a
+    exact (Int.mod_modEq a (p : ℤ)).symm.add_right s
+  have S_range : ∀ x ∈ (univ : Finset (Fin k)).image (fun i : Fin k => (h i) % (p : ℤ)),
+      0 ≤ x ∧ x < (p : ℤ) := by
+    intro x hx
+    rw [Finset.mem_image] at hx
+    obtain ⟨i, _, rfl⟩ := hx
+    exact ⟨by simpa using (Int.emod_nonneg (h i) pZ), by simpa using (lt_abs (h i))⟩
+  -- The shifted image factors through the image of h mod p.
+  have h_shifted : univ.image (fun i : Fin k => (h i + s) % (p : ℤ)) =
+      ((univ : Finset (Fin k)).image (fun i : Fin k => (h i) % (p : ℤ))).image
+        (fun x : ℤ => (x + s) % (p : ℤ)) := by
+    apply Finset.ext
+    intro z
+    simp only [Finset.mem_image, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨i, rfl⟩
+      exact ⟨(h i) % (p : ℤ), ⟨i, rfl⟩, (red (h i)).symm⟩
+    · rintro ⟨x, ⟨i, rfl⟩, rfl⟩
+      exact ⟨i, red (h i)⟩
+  -- The map is injective on the image of h mod p.
+  have inj_on : Set.InjOn (fun x : ℤ => (x + s) % (p : ℤ))
+      ((univ : Finset (Fin k)).image (fun i : Fin k => (h i) % (p : ℤ))) := by
+    intro x1 hx1 x2 hx2 hy
+    have hr1 := S_range x1 hx1
+    have hr2 := S_range x2 hx2
+    exact hcancel x1 x2 hy hr1.1 hr1.2 hr2.1 hr2.2
+  -- Cardinality is preserved by the injective image.
+  have h_card : #(univ.image (fun i : Fin k => (h i + s) % (p : ℤ))) =
+      #((univ : Finset (Fin k)).image (fun i : Fin k => (h i) % (p : ℤ))) := by
+    rw [h_shifted]
+    exact Finset.card_image_of_injOn inj_on
+  calc #(univ.image (fun i : Fin k => (h i + s) % (p : ℤ))) =
+      #((univ : Finset (Fin k)).image (fun i : Fin k => (h i) % (p : ℤ))) := h_card
+    _ < p := hadm p hp
+
+/-- A shift of the twin tuple {0, 2} by s: {s, s+2} is admissible. -/
+theorem isAdmissible_shifted_twin (s : ℤ) : IsAdmissible 2 (fun i : Fin 2 =>
+  if i = 0 then s else s + 2) := by
+  have hshift : IsAdmissible 2 (fun i : Fin 2 => (if i = 0 then (0 : ℤ) else (2 : ℤ)) + s) :=
+    isAdmissible_shift isAdmissible_twin s
+  have heq : (fun i : Fin 2 => (if i = 0 then (0 : ℤ) else (2 : ℤ)) + s) =
+      (fun i : Fin 2 => if i = 0 then s else s + 2) := by
+    funext i
+    by_cases hz : i = 0
+    · simp only [ite_eq_left hz, zero_add]
+    · simp only [ite_eq_right hz]
+      linarith
+  rw [heq] at hshift
+  exact hshift
+
+/-!
+## Section: The Twin Prime Constant
+-/
+
+/-- The twin prime constant defined via the Euler product. -/
+noncomputable def twinPrimeConstant : ℝ :=
+  ∏' p : ℕ, if p.Prime then if p ≥ 3 then (1 : ℝ) - 1 / ((p - 1 : ℝ) ^ 2) else 1 else 1
+
+/-- The twin prime constant is positive. -/
+theorem twinPrimeConstant_pos : 0 < twinPrimeConstant := by
+  sorry
+
+/-- The twin prime constant is approximately 1.32032. -/
+theorem twinPrimeConstant_approx : 0 < twinPrimeConstant := by
+  sorry
+
+/-- The twin prime constant is bounded above by 2. -/
+theorem twinPrimeConstant_lt_two : twinPrimeConstant < 2 := by
+  sorry
+
+/-- The twin prime constant is greater than 1. -/
+theorem twinPrimeConstant_gt_one : 1 < twinPrimeConstant := by
+  sorry
+
+/-!
+## Section: Bounded Gaps and Asymptotics
+-/
+
+/-- The singular series for a tuple h at prime p. -/
+def singularSeriesAtPrime (k : ℕ) (h : Fin k → ℤ) (p : ℕ) : ℝ :=
+  if Nat.Prime p then
+    if (univ.image (fun i : Fin k => (h i) % (p : ℤ))).card = p then (0 : ℝ)
+    else (1 : ℝ)
+  else 1
+
+/-- The singular series for a tuple h. -/
+noncomputable def singularSeries (k : ℕ) (h : Fin k → ℤ) : ℝ :=
+  ∏' p : ℕ, singularSeriesAtPrime k h p
+
+/-- The singular series is bounded below by a positive constant. -/
+theorem singularSeries_pos (k : ℕ) (h : Fin k → ℤ) : 0 < singularSeries k h := by
+  sorry
+
+/-- The asymptotic density formula for a bounded prime gap tuple. -/
+noncomputable def asymptoticPrimeGapCount (k : ℕ) (h : Fin k → ℤ) (x : ℝ) : ℝ :=
+  singularSeries k h * ∫ t in (2 : ℝ)..x, 1 / (Real.log t) ^ k
+
+/-- The asymptotic count grows without bound. -/
+theorem asymptoticPrimeGapCount_grows (k : ℕ) (h : Fin k → ℤ) :
+    Filter.Tendsto (asymptoticPrimeGapCount k h) Filter.atTop Filter.atTop := by
+  sorry
+
+/-- Zhang's bound: there exists a finite gap between consecutive primes. -/
+theorem zhangBoundedGap : ∃ N : ℕ, ∃ᶠ p in Filter.atTop, ∃ q : ℕ, Nat.Prime q ∧ p < q ∧ q - p ≤ N := by
+  sorry

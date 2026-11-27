@@ -1,0 +1,4 @@
+info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+info: installing /tmp/.elan/toolchains/leanprover--lean4---v4.36.0
+Build completed successfully (7080 jobs).
+exit_code=0

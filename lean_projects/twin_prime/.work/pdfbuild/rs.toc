@@ -1,0 +1,40 @@
+\contentsline {section}{A Machine-Verified Core for the Twin Prime Conjecture Program in Lean 4 / Mathlib v4.36}{1}{section*.2}%
+\contentsline {subsection}{Admissible Tuples, a Rigorously Bracketed Twin Prime Constant, and a Critical Audit of the Bounded-Gap and Asymptotic Stubs}{1}{section*.3}%
+\contentsline {subsubsection}{Notation}{1}{section*.4}%
+\contentsline {subsection}{Abstract}{1}{section*.5}%
+\contentsline {subsection}{1. Introduction}{2}{section*.6}%
+\contentsline {subsubsection}{1.1 Mathematical setting}{2}{section*.7}%
+\contentsline {subsubsection}{1.2 Project history and the stub taxonomy}{2}{section*.8}%
+\contentsline {subsubsection}{1.3 Contributions}{3}{section*.9}%
+\contentsline {subsection}{2. Background}{3}{section*.10}%
+\contentsline {subsubsection}{2.1 Admissibility}{3}{section*.11}%
+\contentsline {subsubsection}{2.2 The true singular series and the artifact's 0/1 surrogate}{3}{section*.12}%
+\contentsline {subsubsection}{2.3 The twin prime constant and its conventions}{4}{section*.13}%
+\contentsline {subsubsection}{2.4 Infinite products in Lean: \texttt {HasProd}, \texttt {tprod}, and why convergence comes first}{4}{section*.14}%
+\contentsline {subsubsection}{2.5 Related formalizations}{4}{section*.15}%
+\contentsline {subsection}{3. The formalization environment}{4}{section*.16}%
+\contentsline {subsection}{4. Results at a glance (labels used throughout)}{5}{section*.17}%
+\contentsline {subsection}{5. The theorems}{6}{section*.18}%
+\contentsline {subsubsection}{5.1 Admissibility core (Theorems 1--3)}{6}{section*.19}%
+\contentsline {subsubsection}{5.2 The Euler product machinery and the bracket}{6}{section*.20}%
+\contentsline {subsubsection}{5.3 The twin prime constant: definition amendment (fully disclosed) and results}{7}{section*.21}%
+\contentsline {subsubsection}{5.4 The surrogate singular series: false-as-stated, counterexample, repaired form}{9}{section*.22}%
+\contentsline {subsubsection}{5.5 The asymptotic count and divergence of the log-power integral}{9}{section*.23}%
+\contentsline {subsubsection}{5.6 \texttt {zhangBoundedGap}: proved as written, audited as vacuous}{10}{section*.24}%
+\contentsline {subsubsection}{5.7 Adjacent artifacts and divergent conventions (scope disclosure)}{10}{section*.25}%
+\contentsline {subsection}{6. Proof architecture}{10}{section*.26}%
+\contentsline {subsection}{7. Engineering observations for Lean 4 / Mathlib v4.36.0}{11}{section*.27}%
+\contentsline {subsubsection}{7.1 Lean 4 core facts (import-independent)}{11}{section*.28}%
+\contentsline {subsubsection}{7.2 Mathlib v4.36.0 API facts (current-tree signatures/names; src-verified where noted)}{12}{section*.29}%
+\contentsline {subsubsection}{7.3 Import-scope effects (not API changes)}{14}{section*.30}%
+\contentsline {subsubsection}{7.4 A packaging observation (unresolved)}{14}{section*.31}%
+\contentsline {subsection}{8. Verification and reproducibility}{14}{section*.32}%
+\contentsline {subsubsection}{8.1 Commands}{14}{section*.33}%
+\contentsline {subsubsection}{8.2 Build transcript (genuine stdout; complete 7-line capture in \texttt {.work/build\_transcript\_full\_20261127.txt})}{14}{section*.34}%
+\contentsline {subsubsection}{8.3 Axiom audit}{15}{section*.35}%
+\contentsline {subsubsection}{8.4 Sorry-policy history}{15}{section*.36}%
+\contentsline {subsection}{9. Limitations, overclaims guarded, and naming hygiene}{15}{section*.37}%
+\contentsline {subsection}{10. Conclusions}{16}{section*.38}%
+\contentsline {subsection}{References}{16}{section*.39}%
+\contentsline {subsection}{Appendix A --- Declaration inventory (convention: \textbf {start line} of each declaration)}{17}{section*.40}%
+\contentsline {subsection}{Appendix B --- Reproducing the axiom audit (exact recipe)}{18}{section*.41}%

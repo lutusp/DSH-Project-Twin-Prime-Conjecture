@@ -1,0 +1,1612 @@
+                                                     ON THE TWIN PRIME CONJECTURE
+
+                                                                      JAMES MAYNARD
+
+                                                  Abstract. We discuss various recent advances on weak forms of
+                                                  the Twin Prime Conjecture.
+arXiv:1910.14674v1 [math.NT] 29 Oct 2019
+
+
+
+
+                                                                      1. Introduction
+                                             One of the most famous problems in mathematics is the Twin Prime
+                                           Conjecture.
+                                           Conjecture 1 (Twin Prime Conjecture). There are infinitely many
+                                           pairs of primes which differ by 2.
+                                              There is some debate as to how old the Twin Prime Conjecture is
+                                           - it was certainly considered by de Polignac over 150 years ago [17],
+                                           but there has been speculation that it could go back much further,
+                                           potentially as far back as Euclid and the ancient Greeks over 2000
+                                           years ago.
+                                              Unfortunately the Twin Prime Conjecture remains unsolved, but it
+                                           is strongly believed to be true. Hardy and Littlewood [32] made a
+                                           more precise conjecture about the density of twin primes. In its most
+                                           optimistic form, this is the following.
+                                           Conjecture 2 (Quantitative Twin Prime Conjecture). For any fixed
+                                           ǫ > 0, the number of twin primes up to x, π2 (x), is given by
+                                                                                     Z x
+                                                                                             dt        1/2+ǫ
+                                                π2 (x) = #{p ≤ x : p + 2 prime} = S            2 + O(x       ),
+                                                                                      2    log  t
+                                           where
+                                                                        Y         1      
+                                                                 S=2        1−          2
+                                                                                           .
+                                                                        p≥3
+                                                                                (p − 1)
+
+                                              (Here, and throughout the paper, ǫ will denote a small positive quan-
+                                           tity, and various implied constants in O(·) notation will be allowed to
+                                           depend on ǫ without us explicitly saying so. In particular, the implied
+                                           constant in the term O(x1/2+ǫ ) may depend on ǫ.)
+                                           1.1. Numerical evidence. The quantitative variant of the Twin Prime
+                                           Conjecture given by Conjecture 2 allows one to test it numerically, and
+                                           the evidence is as compelling as one could possibly hope for. A huge
+                                           amount of computation has been done. If we let Li2 (x) denote the
+                                           integral in Conjecture 2, then we have the following.
+                                                                               1
+2                          JAMES MAYNARD
+
+     x        π2 (x)         S Li2 (x)             π2 (x) − S Li2 (x)
+     10         2             4.8. . .                    -2.8. . .
+    102         8            13.5. . .                    -5.5. . .
+    103         35           45.7. . .                   -10.7. . .
+    104        205           214.2. . .                   -9.2. . .
+    105        1224         1248.7. . .                  -24.7. . .
+    106        8169         8248.0. . .                  -79.0. . .
+       7
+    10        58980         58753.8. . .                226.1. . .
+    108      440312        440367.7. . .                 -55.7. . .
+    109      3424506      3425308.1. . .                -802.1. . .
+    1010    27412679      27411416.5. . .              1262.4. . .
+    1011   224376048     224368864.7. . .              7183.2. . .
+    1012   1870585220   1870559867.8. . .              25352.1. . .
+    1013 15834664872    15834598305.0. . .             66566.9. . .
+    1014 135780321665 135780264894.4. . .              56770.5. . .
+    1015 1177209242304 1177208491860.6. . .           750443.3. . .
+The point of this table is that as soon as x is moderately large, the ap-
+proximation S Li2 (x) is exceptionally close to π2 (x), and√the diﬀerence
+consistently ﬁts the prediction of being of size about x. The twin
+prime counts are known up to at least 1018 ; we have stopped at 1015 in
+the interests of space alone!
+
+1.2. Cramér’s model. The Twin Prime Conjecture is supported by
+various heuristic arguments to justify the main term S Li2 (x). One
+such heuristic is based on a random model of the primes due to Harold
+Cramér.
+   If one chooses an integer n uniformly at random between x and
+2x, then the probability that n is prime is roughly 1/ log x (this is a
+consequence of the Prime Number Theorem). We might naively guess
+that the property of n being prime should be roughly independent of
+the property of n+2 being prime when x is large, and so the probability
+that both n and n+2 are prime would be about 1/(log n)·1/ log(n+2) ≈
+1/(log n)2 . This would lead one to guess that there are about x/(log x)2
+twin primes up to x. This is the same order of magnitude as the
+prediction of Conjecture 2, but misses the constant S.
+   The reason for this discrepancy is because we also need to account
+for the fact that primes have no small prime factors - if n > 2 is
+prime, then we know that n + 2 is odd, which makes it slightly more
+likely to be prime. If both n and n + 2 are primes of size x, then
+they cannot be a multiple of any small prime p. If n and n + 2 were
+independent, the chances of neither being a multiple of p would be
+about (1 − 1/p)2 . However, in reality they are not independent; neither
+is a multiple of p with probability (1 − 2/p) if p > 2, since n needs
+to avoid the residue classes 0 and −2 (mod p). Therefore we should
+reﬁne the independence assumption, to take this into account. (If p = 2
+                  ON THE TWIN PRIME CONJECTURE                         3
+
+then n just needs to avoid the residue class 0 (mod 2), which occurs
+with probability about 1/2.) This suggests we should have a correction
+factor of (1 − 2/p)/(1 − 1/p)2 for each such small prime p, and so the
+total correction factor should be
+                         1/2    Y 1 − 2/p
+                                               = S.
+                     (1 − 1/2)2 p>2 (1 − 1/p)2
+
+This leads to the guess of Sx/ log2 x twin primes up to x, as in Con-
+jecture 2.
+
+1.3. Circle method heuristic. An alternative heuristic comes from
+a technique known as the Hardy-Littlewood circle method. One way
+to try to prove results like the Twin Prime Conjecture is to try to use
+the circle method to count the number of twin primes up to x. The
+idea is to ﬁrst express the count as an integral:
+                             Z 1 X          2
+                    π2 (x) =          e2πipθ e4πiθ dθ,
+                             0   p≤x+2
+
+and then to try to understand the integral by separating parts when
+the integrand is large from the parts when it is small. This is the
+way we prove the three prime version of Goldbach’s conjecture, for
+example. We know that the integrand is large whenever θ is close to
+a rational with small denominator. For these parts of the integral, we
+can understand the relevant exponential sums using results on primes in
+arithmetic progressions. This allows us to get an asymptotic estimate
+for the contribution from these θ, which turns out to be
+                                    Z x
+                                          dt
+                        (1 + o(1))S        2 .
+                                     2 log t
+
+This is exactly the expected main term! We would successfully prove
+the Twin Prime Conjecture if we could show the contribution amongst
+θ not close to a rational with small denominator were small. Unfor-
+tunately, we do not know how to do this, although we expect this to
+be the case. In similar simpler problems we can show these terms are
+negligible, but for the Twin Prime Problem we don’t know how to show
+cancellation between diﬀerent θ, and considering each θ individually is
+insuﬃcient. However, since we still expect the contribution to be small,
+this gives an alternative justiﬁcation for the guess of Conjecture 2.
+
+           2. Sieve methods and related problems
+  Although the Twin Prime Conjecture is still very much open, we have
+succeeded in making partial progress in various directions. The aim of
+this article is to outline some recent breakthroughs making dramatic
+new progress on questions related to the conjecture.
+4                           JAMES MAYNARD
+
+2.1. Early results from sieve methods. During the 20th century, a
+key development in Prime Number Theory was the invention of sieve
+methods. These are ﬂexible tools for studying the primes, by relating
+the primes to simpler mathematical objects which can be analyzed
+eﬀectively. These simpler objects are weighted integers, where the
+weights are chosen carefully so as to be heavily concentrated on the
+primes, but are simple enough to calculate with.
+   Viggo Brun, the pioneer of sieve methods, showed that the number
+of twin primes up to x is O(x(log log x/ log x)2 ), which is only slightly
+larger than the conjectured truth. Slight reﬁnements allow us to show
+that Conjecture 2 cannot underestimate the number of twin primes by
+more than a bounded amount.
+Theorem 1 (Sieve bound on Twin Primes). There is a constant C > 0
+such that for x ≥ 3
+                                Z x
+                                      dt
+                    π2 (x) ≤ CS            2
+                                             .
+                                 2 (log t)
+
+   The current record is that one can take C slightly below 3.4 if x
+is large enough ([74], building on the earlier work [14, 25, 22, 9, 23]).
+Even Brun’s original result implied that the sum of reciprocals of twin
+primes converges, unlike the sum of reciprocals of the primes.
+Corollary 2 (Brun’s Constant). The sum of reciprocals of all twin
+prime pairs converges to a constant
+            1 1 1 1  1               1
+       B :=     +     +     +    +     +      + · · · ≈ 1.902 . . .
+              3 5         5 7        11 13
+   As well as proving upper bounds for counts of primes with certain
+primes, sieve methods are also generally able to show one can solve
+many such problems if one replaces ‘prime’ with ‘an integer with at
+most r of prime factors’, for some ﬁxed constant r. In the context of
+the Twin Prime Conjecture, the strongest result of this type is Chen’s
+celebrated theorem [13].
+Theorem 3 (Chen’s Theorem). There are infinitely many primes p
+such that p + 2 has at most 2 prime factors.
+   Unfortunately there is a key limitation inherent in standard sieve
+methods which means very signiﬁcant new ideas are required if one
+wants to prove the Twin Prime Conjecture itself. Indeed, it is known
+that sieve methods struggle to distinguish between integers with an
+even or an odd number of prime factors, and without overcoming this
+limitation one can’t hope to prove a stronger result than Chen’s theo-
+rem.
+2.2. Bounded gaps between primes. An alternative approximation
+to the Twin Prime Conjecture is to try to show that there are pairs of
+primes which are close to each other, even if they do not exactly diﬀer
+                  ON THE TWIN PRIME CONJECTURE                          5
+
+by 2. This problem was studied by many authors [19, 61, 62, 8, 54, 71,
+34, 35, 36, 44], but progress was slow. In 2005 a breakthrough due to
+Goldston, Pintz and Yıldırım [29] showed that there are pairs of primes
+arbitrarily close to each other compared with the average gap.
+Theorem 4. Let ǫ > 0. Then there are infinitely many pairs (p1 , p2 )
+of distinct primes such that
+                           |p1 − p2 | ≤ ǫ log p1
+  Moreover, the new method - now known as the ‘GPY method’ - could
+show that there are inﬁnitely many such pairs (p1 , p2 ) with |p1 − p2 |
+bounded, if one assumed a widely believed conjecture on the distri-
+bution on primes in arithmetic progressions. Despite many signiﬁcant
+results in this direction [24, 9, 10, 11] this conjecture seemed out of
+reach. In 2013, Zhang [75] proved a suitable variant of this conjecture,
+which allowed him to use the GPY method to prove that there are
+inﬁnitely many bounded gaps between primes.
+Theorem 5 (Zhang’s Theorem). There are infinitely many pairs (p1 , p2 )
+of distinct primes such that
+                         |p1 − p2 | ≤ 70 000 000.
+   After Zhang’s breakthrough, a new variant of the GPY method was
+discovered independently by the author [50] and Tao (unpublished).
+This gave an alternative way of proving bounded gaps between primes,
+but had several other consequences as well since it was ﬂexible and
+could show the existence of clumps of many primes in bounded length
+intervals. Moreover, it turned out this new method produced stronger
+numerical results for the size of the gap. A joint collaborative project
+was set up to optimize the numerics in this bound. First Zhang’s
+arguments were optimized and improved in [60], and then the new
+method was also optimized, resulting in the current world record [59].
+Theorem 6. There are infinitely many pairs (p1 , p2 ) of distinct primes
+such that
+                         |p1 − p2 | ≤ 246.
+   All of these approaches actually prove a weak approximation of a far-
+reaching generalization of the Twin Prime Conjecture, and then deduce
+results about gaps between primes from this result. The generalization
+is instead of asking for simultaneous prime values of the functions n
+and n + 2, it considers a more general set of many linear functions.
+Definition (Admissibility). Let L = {L1 , . . . , Lk } be a set of linear
+functions in one variable with integer coefficients and positive lead co-
+efficient (i.e. Li (n) = ai n + bi for some ai , bi ∈ Z with ai > 0).
+   We say L is admissible if ki=1 Li (n) has no fixed prime divisor.
+                                   Q
+
+(i.e. if for every prime p there is an integer np such that ki=1 Li (np )
+                                                                 Q
+is coprime to p.)
+6                             JAMES MAYNARD
+
+   Given a set of linear functions, it is easy to check whether they are
+admissible or not, so this should be thought of as a simple property.
+If a set of linear functions is not admissible (i.e. there is a ﬁxed prime
+divisor of ki=1 Li (n)) then it is straightforward to see that there can
+            Q
+only be ﬁnitely many integers n such that all the Li (n) are prime.
+The far-reaching Prime k-tuples Conjecture claims that this simple
+necessary condition is in fact suﬃcient.
+Conjecture 3 (Prime k-tuples Conjecture). Let L = {L1 , . . . , Lk } be
+an admissible set of linear functions. Then there are infinitely many
+integers n such that all of L1 (n), . . . , Lk (n) are primes.
+   Conjecture 1 follows immediately from this by taking L = {L1 , L2 }
+with L1 (n) = n, L2 (n) = n + 2, but the Prime k-tuples Conjecture
+goes much further and would have a huge number of applications. It
+almost completely describes the ‘small scale’ structure of the primes.
+Since we do not know how to solve the Twin Prime Conjecture, we
+certainly do not know how to solve the Prime k-tuples Conjecture.
+Recent developments, however, have been based on establishing weak
+versions of the Prime k-tuples Conjecture, where several rather than
+all of the linear functions are simultaneously prime. One consequence
+is we now can prove the following Theorem [51].
+Theorem 7 (Weak k-tuples). There is a constant c > 0 such that the
+following holds.
+   Let L be an admissible set of k linear functions. Then there are
+infinitely many integers n such that at least c log k of L1 (n), . . . , Lk (n)
+are primes.
+   The fact that there are inﬁnitely many bounded gaps between primes
+follows immediately from Theorem 7 on choosing k such that c log k ≥ 2
+and L = {L1 , . . . , Lk } with Li (n) = n+hi for suitable constants hi such
+that L is admissible (choosing hi = i × k! works, for example). The
+stronger numerical results such as Theorem 6 come from numerically
+optimizing the proof of Theorem 7 to determine what the smallest value
+of k is such that c log k can be replaced by 2.
+   We brieﬂy overview some of the ideas behind the GPY method in
+Section 3, and then sketch some of the ideas in the proof of Theorem
+7 in Section 4.
+
+2.3. Chowla’s conjecture. Even though we can prove results such
+as Theorem 6, signiﬁcant new ideas are required to prove the Twin
+Prime Conjecture itself. As mentioned before, sieve methods have a
+limitation in that they struggle to distinguish numbers with an even
+number of prime factors from numbers with an odd number of prime
+factors. Results such as Theorem 7 exploit the ﬂexibility of only asking
+for some of the linear functions to be prime to sidestep this limitation,
+                  ON THE TWIN PRIME CONJECTURE                         7
+
+without directly addressing it. To prove the Twin Prime Conjecture,
+however, it is likely one will need to address this limitation directly.
+  One way of seeing this is to consider variants of questions about the
+primes where instead one considers the Liouville λ function, given by
+                 (
+                   −1, n has an odd number of prime factors,
+       λ(n) =
+                   1,   otherwise.
+Showing cancellation in λ(n) was generally considered as diﬃcult as
+studying the primes in any given problem. For example, Chowla [15]
+made a general conjecture in the same spirit as Conjecture 3. For the
+analogue of the Twin Prime Conjecture, this takes the following form.
+Conjecture 4 (Weak form of Chowla’s Conjecture). We have
+                   X
+                      λ(n)λ(n + 2) = o(x).
+                       n≤x
+
+   Until very recently it was believed that this conjecture was essen-
+tially as hard as the Twin Prime Conjecture, and the limitations of
+sieve methods meant that they were poorly suited to addressing this
+problem. It was therefore considered a major advance when Tao [66]
+showed that a slightly weaker version of Conjecture 4 is true, where we
+use a logarithmic average instead of a standard average.
+Theorem 8 (Logarithmically Averaged Chowla).
+                 X λ(n)λ(n + 2)
+                                  = o(log x).
+                 n≤x
+                           n
+
+   This result introduced several new ideas, but also relied heavily on
+a recent breakthrough of Matomäki and Radziwill [46], who had shown
+that for the question of almost all short intervals, one could prove
+results for λ(n) which are much better than what is known for primes.
+Theorem 9 (Liouville in short intervals). For almost all intervals
+[x, x + h] ⊆ [Y, 2Y ], we have
+                        X                   h      
+                             λ(n) = O                .
+                                        (log h)1/10
+                    n∈[x,x+h]
+
+   The Matomäki-Radziwill Theorem is optimal in the sense that pro-
+vided h → ∞ there is cancellation in the Liouville function in almost
+all short intervals. By way of comparison, for primes we only know
+that there is the expected number of primes in almost all intervals
+[x, x + h] ⊆ [Y, 2Y ] when h ≥ Y 1/6 , a much weaker result. This there-
+fore demonstrates that the previous belief that many questions about
+λ(n) were as hard as the same question about the primes is not correct.
+   Unfortunately it currently appears that these breakthroughs do not
+directly address the Twin Prime Conjecture itself - they rely on showing
+8                            JAMES MAYNARD
+
+that the behaviour of small prime factors and large prime factors is
+roughly independent, and cancellation comes from small prime factors
+of integers. This means the methods do not appear to adapt to say
+anything about the primes (where there are no small prime factors), but
+the mere fact that something can be said about these questions which
+directly address the limitations of sieve techniques is a big advance.
+   Although new ideas appear to be required to prove the Twin Prime
+Conjecture, the breakthroughs of Theorems 7, 8 and 9 have already
+had several further applications, including new results on large gaps
+between primes [21, 20, 52], the resolution of the Erdős discrepancy
+problem [65], as well as many other results on the distribution of primes
+[67, 51, 69, 12, 6, 28, 57, 42, 2, 49, 3, 16, 72, 70, 55, 56, 33, 4, 5,
+1, 37, 53, 58, 1, 45, 43] and correlations of multiplicative functions
+[68, 48, 39, 38, 30, 41, 27, 26].
+   We will sketch some of the key ideas behind Theorem 8 in Section
+5, assuming a variant of Theorem 9. We then sketch some of the ideas
+behind Theorem 9 in Section 6.
+
+        3. The GPY method and Weak Prime k-tuples
+   We aim to prove Theorem 7 by the ‘GPY method’, which can be
+interpreted as a ﬁrst moment method which was introduced to study
+small gaps between primes by Goldston, Pintz and Yıldırım [29]. This
+takes the following basic steps, for some given set {L1 , . . . , Lk } of dis-
+tinct functions satisfying the hypotheses of Conjecture 3:
+     1. We choose a probability measure w supported on integers in
+        [X, 2X].
+     2. We calculate the expected number of the functions Li (n) which
+        are prime at n, if n is chosen randomly with probability w(n).
+     3. If this expectation is at least m, then there must be some n ∈
+        [X, 2X] such that at least m of L1 (n), . . . , Lk (n) are primes.
+     4. If this holds for all large X, then there are inﬁnitely many such
+        integers n.
+This procedure only works if we can ﬁnd a probability measure w which
+is suitably concentrated on integers n where many of the Li (n) are
+prime, but at the same time is simple enough that we can calculate
+this expectation unconditionally. We note that by linearity of expec-
+tation, it suﬃces to be able to calculate the probability that any one
+of the linear functions is prime. However, any slowly changing smooth
+function w is insuﬃcient since the primes have density 0 in the integers,
+whereas any choice of w explicitly depending on the joint distribution
+of prime values of the Li is likely to be too complicated to handle
+unconditionally.
+   Sieve methods provide natural choices for the probability measure
+w, since they produce arithmetic objects concentrated on primes but
+                   ON THE TWIN PRIME CONJECTURE                             9
+
+simple enough to calculate with. The situation of simultaneous prime
+values of L1 , . . . , Lk is a ‘k-dimensional’ sieve problem. For such prob-
+lems when k is large but ﬁxed, the Selberg sieve tends to be the type of
+sieve which performs best. The standard choice of Selberg sieve weights
+(which are essentially optimal in closely related situations) are
+                                 X                 R k 2
+(3.1)                  w(n) ∝              µ(d) log          ,
+                                   Qk                d
+                            d|    i=1 Li (n)
+                                  d<R
+
+where R is a parameter which controls the complexity of the sieve
+weights, and w is normalized to sum to 1 on [X, 2X].
+   To calculate the probability that Lj (n) is prime with this choice of
+w(n), we wish to estimate the sum of w(n) over n ∈ [X, 2X] such
+that Lj (n) is prime. To do this we typically expand the divisor sum
+in the deﬁnition (3.1) and swap the order of summation. This reduces
+the problem to estimating the number of prime values of Lj (n) for
+n ∈ [X, 2X] in many diﬀerent arithmetic progressions with moduli of
+size about R2 . The Elliott-Halberstam conjecture [18] asserts that we
+should be able to do this when R2 < X 1−ǫ , but unconditionally we only
+know how to do this when R2 < X 1/2−ǫ , using the Bombieri-Vinogradov
+Theorem [7, 73]. After some computation one ﬁnds that, provided we
+do have suitable estimates for primes in arithmetic progressions, the
+choice (3.1) gives
+                                                 2          log R
+(3.2)    E #{1 ≤ i ≤ k : Li (n) prime} = 2 −         + o(1)         .
+                                                k+1           log X
+In particular, this is less than 1 for all large X, even if we optimistically
+assume the Elliott-Halberstam conjecture and take R ≈ X 1/2−ǫ , and so
+it appears that we will not be able to conclude anything about primes
+in this manner.
+   The groundbreaking work of Goldston-Pintz-Yıldırım [29] showed
+that a variant of this choice of weight actually performs much better.
+They considered
+                            X                   R k+ℓ 2
+(3.3)            w(n) ∝                 µ(d) log            ,
+                              Qk                  d
+                           d|    i=1 Li (n)
+                                 d<R
+
+where ℓ is an additional parameter to be optimized over. With the
+choice (3.3), one ﬁnds that provided we have suitable estimates for
+primes in arithmetic progressions, we obtain
+                                           1     ℓ  log R
+    E #{1 ≤ i ≤ k : Li (n) prime} = 4 + O       +O              .
+                                             ℓ       k log X
+This improves upon (3.2) by a factor of about 2 when k is large and
+ℓ ≈ k 1/2 . This falls just short of proving that two of the linear functions
+10                               JAMES MAYNARD
+
+are simultaneously prime when R = X 1/4−ǫ as allowed by the Bombieri-
+Vinogradov theorem, but any small improvement allowing R = X 1/4+ǫ
+would give bounded gaps between primes! By considering additional
+possible primes, Goldston Pintz and Yıldırım were to use this argument
+to prove Theorem 4.
+  Building on earlier work, Zhang [75] succeeded in establishing an
+extended version of the Bombieri-Vinogradov Theorem for moduli with
+no large prime factors allowing R = X 1/4+ǫ , and ultimately this allowed
+him to show
+                      E #{1 ≤ i ≤ k : Li (n) prime} > 1,
+
+if k > 3 500 000 and X is suﬃciently large. The key breakthrough in
+Zhang’s work was this result on primes in arithmetic progressions of
+modulus slightly larger than X 1/2 . By choosing suitable linear func-
+tions, this then established Theorem 5.
+   An alternative approach to extending the work of Goldston, Pintz
+and Yıldırım was developed independently by the author [50] and Tao
+(unpublished). The key diﬀerence was to consider the multidimensional
+generalization
+                                                    log d        log dk 2
+                                                              1
+                           X
+(3.4)        w(n) ∝                   µ(d1 · · · dk )F       ,...,            ,
+                         d1 ,...,dk
+                                                       log R       log R
+                         di |Li (n)
+                        Qk
+                          i=1 di <R
+
+
+
+for suitable smooth functions F : Rk → R supported on [0, ∞)k .
+The ﬂexibility of allowing the function F to depend on each divisor
+d1 , . . . , dk of L1 (n), . . . , Lk (n) allows us to make w(n) more concen-
+trated on integers n when many of the Li (n) are prime (at the cost of
+making it less concentrated on integers n when all the linear functions
+are prime). This is the key new idea allowing for the proof of Theorem
+7.
+   For further reading on the GPY method, we recommend the excellent
+survey article of Soundararajan [63]. For further reading about the
+more recent developments surrounding bounded gaps between primes,
+we recommend the survey articles of Granville [31] and Kowalski [40].
+
+
+
+                   4. A modified GPY sieve method
+     For a given ﬁxed admissible set {L1 , . . . , Lk }, we wish to estimate
+
+                                                    k
+                                                    X
+            E#{1 ≤ i ≤ k : Li (n) prime} =                 P(Li (n) prime),
+                                                     i=1
+                        ON THE TWIN PRIME CONJECTURE                              11
+
+when n ∈ [x, 2x] is chosen randomly with probability according to (3.4).
+Let
+                 X                            log d         log dk 2
+                                                      1
+       ν(n) =                µ(d1 · · · dk )F           ,...,            ,
+                    d ,...,d
+                                                log R         log R
+                         1    k
+                       d |L (n)
+                      Qki i
+                       i=1 di <R
+
+for some
+       P piecewise smooth function F , independent of x. Thus w(n) =
+ν(n)/( m∈[x,2x] ν(m)), and we have
+                              P
+                                n∈[x,2x] ν(n)1prime (Li (n))
+            P(Li (n) prime) =        P                       .
+                                         n∈[x,2x] ν(n)
+
+Therefore it suﬃces to get asymptotic estimates for the numerator and
+denominator, and show that this is large when x is large and F = Fk
+is chosen suitably.
+                                                             P
+4.1. First sieve calculations. We ﬁrst try to estimate n∈[x,2x] ν(n).
+Expanding the square in the deﬁnition of ν(n) and swapping the order
+of summation, we ﬁnd that this is given by
+            X        X                     log d   log e  X
+(4.1)                           µ(d)µ(e)F          F            1,
+          d ,...,d e   ,...,e               log R    log R
+          Qk1     k  1
+                        Qk    k                                    n∈[x,2x]
+            i=1 di <R    i=1 ei <R                                di |Li (n) ∀i
+                                                                  ei |Li (n)∀i
+
+where we have written µ(d) = µ(d1 · · · dk ) and
+                   log d      log d          log dk 
+                                        1
+                F           =F            ,...,
+                    log R        log R          log R
+for notational simplicity.
+   We see that the conditions di |Li (n) and ei |Li (n) mean that
+                                                               Q lcm(di , ei )|Li (n).
+Imagine for simplicity that Li (n) = ai n + bi are such that i<j (bi − bj )
+divides aℓ for all 1 ≤ ℓ ≤ k (this avoids a few minor issues with small
+primes). Let A = lcm(a1 , . . . , ak ). Then, by the Chinese Remainder
+Theorem, we can rewrite the conditions
+                         lcm(di , ei )|Li (n) for 1 ≤ i ≤ k
+as
+                                          k
+                                          Y
+                         n ≡ n0 (mod A           lcm(di , ei ))
+                                           i=1
+
+for some n0 , provided A, lcm(d1 , e1 ), . . . , lcm(dk−1, ek−1 ) and lcm(dk , ek )
+are all pairwise coprime. If they are not pairwise coprime, then there
+are no solutions to the conditions.
+   Therefore, we ﬁnd that the inner sum of (4.1) simply counts integers
+in an arithmetic progression whenever it is non-empty. The number of
+12                                    JAMES MAYNARD
+
+n ∈ [x, 2x] with n ≡ a (mod q) is x/q + O(1). Thus (4.1) simpliﬁes to
+   x X∗         X∗           µ(d)µ(e)          log d   log e 
+                          Qk                F          F          + O(R2).
+  A            e1 ,...,ek  i=1 lcm(d  ,
+                                     i ie )     log R    log R
+        d ,...,dk Q
+       Qk1          k
+        i=1 di <R   i=1 ei <R
+
+
+Here the asterisk indicates we have the restriction that a1 . . . ak , d1 e1 , . . . , dk ek
+are pairwise coprime.
+  This is now a smoothed sum of multiplicative functions, which are
+standard sums to evaluate in analytic number theory, typically via
+complex analysis.
+Lemma 10 (Estimate of smoothed sum of multiplicative functions).
+Let
+        X∗      X∗           µ(d)µ(e)            log d   log e 
+    S=                    Qk                  F          F         .
+               e1 ,...,ek  i=1 lcm(d i , ei )     log R    log R
+                  d ,...,dk Q
+                 Qk1          k
+                  i=1 di <R   i=1 ei <R
+
+
+Then
+                                                                                     2
+                         Ak                                  ∂ k F (t1 , . . . , tk )
+                                          Z
+     S = (1 + o(1))                                                                   dt1 . . . dtk .
+                    ϕ(A)k (log R)k             t1 ,...,tk ≥0     ∂t1 . . . ∂tk
+                                              t1 +···+tk ≤1
+
+                       ˜ ) be the integral above, we see that
+  Therefore, letting I(F
+               X                           xAk−1       ˜ ).
+(4.2)                 ν(n) = (1 + o(1))                I(F
+                                        ϕ(A)k (log R)k
+             n∈[x,2x]
+                                          P
+This gives our asymptotic evaluation of n ν(n).
+4.2.
+P Sieve calculations with primes. We now want to calculate
+   n∈[x,2x] ν(n)1prime (Lj (n)) for each j. For notational simplicity we will
+consider the case j = k, the other cases being essentially identical. As
+before, expanding out we ﬁnd this is given by
+(4.3)
+    X           X                     log d   log e  X
+                           µ(d)µ(e)F          F               1prime(Lk (n)).
+  d ,...,d    e   ,...,e               log R    log R
+ Qk1       k    1
+                 Qk      k                                            n∈[x,2x]
+     i=1 di <R    i=1 ei <R                                          di |Li (n) ∀i
+                                                                     ei |Li (n)∀i
+
+Since we have restricted Lk (n) to be prime, we must have dk = ek = 1
+since R < x. As before, we can combine the remaining conditions
+di , ei |Li (n) into a single congruence via the Chinese Remainder Theo-
+rem
+                                        k−1
+                                        Y
+                         n ≡ n′0 (mod A     lcm(di , ei )),
+                                                  i=1
+for some n′0 provided A, d1 e1 , . . . , dk−1 ek−1 are pairwise coprime (and
+if they are not the inner sum is empty). Moreover, we can check that
+n′0 is coprime to the modulus. Therefore we wish to estimate primes
+                           ON THE TWIN PRIME CONJECTURE                                              13
+
+in arithmetic progressions. Dirichlet’s famous theorem (and its reﬁne-
+ment by Siegel and Walﬁsz) allows us to count primes in arithmetic
+progressions, but only when the modulus is very small. Unfortunately
+here the modulus can be as large as R2 , which we want to be a power
+of x, which is much too large to handle without making signiﬁcant
+progress on the issue of Siegel zeros. Fortunately, we only need an
+average form of this result, and the celebrated Bombieri-Vinogradov
+Theorem [7, 73] provides an adequate substitute for the Generalized
+Riemann Hypothesis here.
+
+Theorem 11 (Bombieri-Vinogradov Theorem). Let π(x, q, a) denote
+the number of primes p ≤ x with p ≡ a (mod q). Then for any A, ǫ > 0
+there is a constant C(A, ǫ) > 0 such that
+
+                       X                                  π(x)   C(A, ǫ)x
+                                 sup π(x, q, a) −              ≤          .
+                                (a,q)=1                   ϕ(q)   (log x)A
+                   q≤x1/2−ǫ
+
+
+  This gives a good result provided all our moduli are bounded by
+x1/2−ǫ , which means we require R2 ≤ x1/2−ǫ . Using this, we ﬁnd that
+(4.3) is essentially given by
+
+     π(x) X∗                    X∗          µ(d)µ(e)              log d   log e 
+                                       Qk−1                    F          F         ,
+     ϕ(A) d ,...,d      e 1 ,...,e k−1  i=1  ϕ(lcm(d i , ei ))     log R    log R
+             Q1k    k−1    Qk
+               i=1 di <R    i=1 ei <R
+                dk =1        ek =1
+
+
+where the asterisks indicate the summation is subject to A, d1 e1 , d2 e2 ,
+. . . , dk−1 ek−1 being coprime. For the purposes of the summation, there
+is essentially nothing lost if we replace ϕ(lcm(di , ei )) with lcm(di , ei ).
+Thus, a variant of Lemma 10 gives
+
+     X∗            X∗             µ(d)µ(e)         log d   log e 
+                          Qk−1                  F          F
+                           i=1 ϕ(lcm(di , ei ))
+                                                    log R    log R
+d1 ,...,dk−1 e1 ,...,ek−1
+             Qk
+Qk
+ i=1 di <R     i=1 ei <R
+  dk =1         ek =1
+                                                                                    2
+    (1 + o(1))Ak−1                                    ∂ k−1 F (t1 , . . . , tk−1 , 0)
+                                  Z
+ =                                                                                    dt1 . . . dtk−1 .
+   ϕ(A)k−1 (log R)k−1                 t1 ,...,tk−1 ≥0       ∂t1 . . . ∂tk−1
+                                    t1 +···+tk−1 ≤1
+
+
+Letting J˜k (F ) denote the integral above, and using the Prime Number
+Theorem π(x) = (1 + o(1))x/ log x, we see this gives
+
+                   X                                      (1 + o(1))Ak−1 x ˜
+(4.4)                    ν(n)1prime (Lk (n)) =                                 Jk (F ).
+                                                        ϕ(A)k (log R)k−1 log x
+              n∈[x,2x]
+14                                          JAMES MAYNARD
+
+Thus, combining (4.2) and (4.4), we ﬁnd that
+                              P
+                                 n∈[x,2x] ν(n)1prime (Lk (n))
+           P(Lk (n) prime) =          P
+                                          n∈[x,2x] ν(n)
+
+                                                                  log R J˜k (F )
+                                               = (1 + o(1))                      .
+                                                                         ˜ )
+                                                                  log x I(F
+4.3. Choice of F . It will be convenient to work with
+                                    ∂k
+                           F̃ =               F.
+                                ∂t1 . . . ∂tk
+With this transform, the previous calculations show that for R ≤ x1/4−ǫ
+                                         Pk J (F̃ )          log R
+                                             i=1 i
+(4.5) E #{1 ≤ i ≤ k : Li (n) prime} =                 + o(1)         ,
+                                              I(F̃ )           log X
+where the Ji (F̃ ) and I(F̃ ) are given by
+          Z      Z Z 1−Pi6=ℓ ti                         2
+Jℓ (F̃ ) = · · ·                 F̃ (t1 , . . . , tk )dtℓ dt1 . . . dtℓ−1 dtℓ+1 . . . dtk ,
+            P                   0
+                i6=ℓ ti ≤1
+            Z           Z
+ I(F̃ ) =         ···        F̃ (t1 , . . . , tk )2 dt1 . . . dtk .
+            Pk
+                i=1 ti ≤1
+
+In particular, we can show that many of the L          Pi kare simultaneously prime
+inﬁnitely often, if we can show that supF̃ ( i=1 Ji (F̃ )/I(F̃ )) → ∞ as
+k → ∞, where the supremum is over all piecewise smooth F̃ .
+  A key advantage of this generalization is that we can make use of
+high dimensional phenomena such as concentration of measure. We
+concentrate on functions F̃ the form
+                                       (Q
+                                           k            Pk
+                                           i=1 G(ti ),      i=1 ti < 1,
+               F̃ (t1 , . . . , tk ) =
+                                        0,              otherwise,
+for some smooth function G(t) (depending on k). This allows us to
+make a probabilistic interpretation of the integrals Ji (F̃ ) and I(F̃ ).
+Let Z1 , . . . , Zk be i.i.d. random variables (depending Ron k) on [0, ∞]
+                                                            ∞
+with probability     density function G2 , expectation µ = 0 tG(t)2 dt and
+                     ∞
+variance σ 2 = 0 (t − µ)2 G(t)2 dt. Then
+                   R
+
+                                          k
+                                         X             
+                         I(F̃ ) = P               Zi < 1 ,
+                                            i=1
+                                       Z 1/2                k
+                                                        2 X        1
+                        Jℓ (F̃ ) ≥                G(t)dt P      Zi <    .
+                                           0                i=1
+                                                                     2
+                                    Pk
+The random variable i=1 Zi has mean kµ and variance kσ 2 , and so
+it becomes concentrated on kµ when k is large provided σ/k 1/2 µ → 0
+                   ON THE TWIN PRIME CONJECTURE                          15
+
+as k → ∞. In particular, if µ < 1/3k and σ 2 k → 0, then P( ki=1 Zi <
+                                                           P
+
+1/2) approaches 1 as k → ∞. Therefore, to show that kℓ=1 Jℓ (F̃ )/I(F̃ ) →
+                                                     P
+∞ as k → ∞, it suﬃces to ﬁnd a function G satisfying:
+                       Z ∞
+                                        1
+                             tG(t)2 <     ,
+                         0             3k
+                      Z ∞
+                            G(t)2 dt = 1,
+                       0
+                   Z ∞
+                 k       t2 G(t)2 dt → 0,
+                     0
+                  Z ∞           2
+                k         G(t)dt → ∞ as k → ∞.
+                      0
+
+We ﬁnd that choosing
+                              (√
+                                  k log k
+                                1+tk log k
+                                           ,   t < k −3/4 ,
+(4.6)                G(t) ≈
+                               0,              otherwise,
+gives a function G satisfying these constraints. (This choice can be
+found via the calculus of variations, and further calculations show that
+this choice is essentially optimal.) Putting this all together, we ﬁnd
+that for some constant c > 0
+                                                      log R
+             E #{i : Li (n) prime} ≥ (c log k + o(1))       .
+                                                      log X
+In particular, taking R = X 1/4−o(1) (as allowed by the Bombieri-Vinogradov
+theorem) and letting k be suﬃciently large, we ﬁnd that there are in-
+ﬁnitely many integers n such that (c/4 + o(1)) log k of the Li (n) are
+simultaneously prime. Performing these calculations carefully allows
+one to take c ≈ 1 when k is large.
+   Morally, the eﬀect of such a choice of function Q       F̃ is to make ‘typi-
+cal’ divisors (d1 , . . . , dk ) occurring in (3.4) to have ki=1 di smaller, but
+for it to be more common that some of the components of (d1 , . . . , dk )
+are unusually large when compared with (3.1) or (3.3). This corre-
+spondingly causes the random integer n chosen with probability w(n)
+to be such that the Li (n) are more likely to have slightly smaller prime
+factors, but it is also more likely that some of the Li (n) are prime.
+
+4.4. Consequences for small gaps between primes. The above
+argument shows that there is a constant c > 0 such that for any
+set {L1 , . . . , Lk } of integral linear functions satisfying the hypothe-
+ses of Conjecture 3, at least c log k of the linear functions Li are si-
+multaneously prime inﬁnitely often. To show that there are primes
+close together, we simply take the linear functions to be of the form
+Li (n) = n + hi for some integers h1 < · · · < hk chosen to make
+Qk
+   i=1 Li (n) have no ﬁxed prime divisor, and so that hk − h1 is small.
+16                              JAMES MAYNARD
+
+                                         to take hi to be the ith prime
+   In general, a good choice of the hi isQ
+after the integer k. With this choice, ki=1 Li (n) has no ﬁxed prime
+divisor and hk − h1 ≈ k log k, so we can ﬁnd intervals of length k log k
+containing c log k primes inﬁnitely often. By working out the best
+possible implied constants, the argument we have sketched allows us
+to show that there are m primes in an interval of length O(m3 e4m )
+inﬁnitely often. The fact that we can ﬁnd many primes rather than just
+2, and we can do so taking R = xǫ has important other applications,
+such as for large gaps between primes [52, 21, 20].
+4.5. Numerical optimization. If we are only interested in just how
+small a single gap can be, then we can improve the analysis and get an
+explicit bound on the size of the gap by adopting a numerical analysis
+perspective. The key issue is to ﬁnd the smallest value of k such that
+for all large X
+                     E #{1 ≤ i ≤ k : Li (n) prime} > 1,
+since this immediately implies that two of the linear functions are si-
+multaneously prime. Recalling that we can choose R = x1/4−ǫ for any
+ǫ > 0, using (4.5) we reduce the problem to ﬁnding a value of k as
+small as possible, such that we can ﬁnd a function F̃ : [0, ∞)k → R
+with                                    Pk
+                                            i=1 Ji (F̃ )
+                                                          > 4.
+                                             I(F̃ )
+We ﬁx some basis functions g1 , . . . , gr : [0, ∞)k → R which are sup-
+ported on (t1 , . . . , tk ) satisfying ki=1 ti ≤ 1, and restrict our attention
+                                               P
+
+to functions F̃ in the linear span of the gi ; that is functions F̃ of the
+form
+                                                 X r
+                        F̃ (t1 , . . . , tk ) =        fi gi (t1 , . . . , tk ),
+                                         i=1
+for some coeﬃcients f = (f1 , . . . fr ) ∈ Rr which we think of as variables
+                                                                       Pk
+we will optimize over. For such a choice, we ﬁnd that                    i=1 Ji (F̃ )
+and I(F̃ ) are both quadratic forms in the variables f1 , . . . , fr , and the
+coeﬃcients of these quadratic forms are explicit integrals in terms of
+g1 , . . . , gr . If we choose a suitably nice basis g1 , . . . , gr , then these
+integrals are explicitly computable, and so we obtain explicit r × r real
+symmetric matrices M1 and M2 such that
+                             Pk
+                                i=1 Ji (F̃ )  f T M1 f
+                                             = T       .
+                                 I(F̃ )       f M2 f
+We then ﬁnd that the choice of coeﬃcients f which maximizes this ratio
+is the eigenvector of M2−1 M1 corresponding to the largest eigenvalue,
+and the value of the ratio is given by this largest eigenvalue. Thus the
+existence of a good function F̃ can be reduced to checking whether
+                     ON THE TWIN PRIME CONJECTURE                                  17
+
+the largest eigenvalue of a ﬁnite matrix is larger than 4, which can be
+performed numerically by a computer.
+   If we choose the gi to be symmetric polynomials of low degree, then
+this provides a nice basis since the corresponding integrals have a closed
+form solution, and allows one to make arbitrarily accurate numerical
+approximations to the optimal function F̃ with enough computation.
+For the problem at hand, these numerical calculations are large but
+feasible. This approach ultimately   P allows one to show that if k = 54
+there is a function F̃ such that 54      i=1 Ji (F̃ )/I(F̃ ) > 4.
+   To turn this into small gaps between primes we needQto choose the
+shifts hi in our linear functions Li (n) = n + hi so that 54      i=1 Li (n) has
+no ﬁxed prime divisor, and the hi are in as short an interval as possible.
+This is a feasible exhaustive numerical optimization problem, with an
+optimal choice of the {h1 , . . . , h54 } given by 1
+       {0, 2, 6, 12, 20, 26, 30, 32, 42, 56, 60, 62, 72, 74, 84, 86, 90, 96,
+           104, 110, 114, 116, 120, 126, 132, 134, 140, 144, 152, 156,
+           162, 170, 174, 176, 182, 186, 194, 200, 204, 210, 216, 222,
+           224, 230, 236, 240, 242, 246, 252, 254, 260, 264, 266, 270}.
+Putting this together, we ﬁnd that there are inﬁnitely many pairs of
+primes p 6= q such that
+                           |p − q| ≤ 270.
+This result is not quite the current record - in [59] we make some fur-
+ther technical reﬁnements to the sieve, which corresponds to modifying
+the expressions Ji (F̃ ) and I(F̃ ) slightly. This ultimately allows us to
+improve k = 54 to k = 50 and correspondingly improve from gaps of
+size at most 270 to gaps of at most 246, giving Theorem 6. The main
+ideas are the same as above.
+
+                5. Logarithmic Chowla Conjecture
+  We wish to sketch the proof of the following result due to Tao. For
+minor technical reasons, we will consider the following variant of The-
+orem 8, where we replace n + 2 with n + 1:
+Theorem 12 (Variant of logarithmically averaged 2-point Chowla con-
+jecture). As x → ∞, we have
+                   X λ(n)λ(n + 1)
+                                     = o(log x)
+                    n<x
+                             n
+
+  This will rely heavily on the Matomäki-Radziwill Theorem (Theorem
+9), which we talk about in the next section. In fact, for simplicity
+  1Such   computations were ﬁrst performed                by   Engelsma        -   see
+http://www.opertech.com/primes/k-tuples.html
+18                            JAMES MAYNARD
+
+we will use a slight variant of their theorem, which is the following,
+established in [47].
+Theorem 13 (Extended Matomäki-Radziwill). Let θ ∈ R. Then for
+all but at most X/(log h)1/10 integers n ≤ X we have
+                   X                           h
+                       λ(n + j)e(jθ) ≪            1/10
+                                                       .
+                   j≤h
+                                          (log h)
+
+5.1. Reduce to a ternary problem. First we use the multiplicativity
+of λ. Since λ(n) = −λ(pn) for any prime p, we have
+        X λ(n)λ(n + 1) X λ(pn)λ(pn + p)
+                        =
+        n<x
+                 n         n<x
+                                     n
+                           X λ(m)λ(m + p)
+                        =                     1p|m
+                           m<px
+                                      m
+                              X λ(m)λ(m + p)
+                          =                            1p|m + O(log p).
+                              m<x
+                                           m
+
+Provided p is small enough compared with x, we see that the error term
+is negligible (here we make important use of the logarithmic weighting).
+We now average this expression over p ∈ [P, 2P ]. This gives
+  X λ(n)λ(n + 1)       log P X λ(m) X
+                     =                        λ(m + p)1p|m + o(log x).
+  n<x
+             n           P   m<x
+                                  m
+                                           p∈[P,2P ]
+
+The key point of these manipulations is that we have gone from a binary
+problem where we want to understand the simultaneous factorizations
+of n and n + 1 but only have one variable at play, to a ternary problem
+where we want to understand the factorization of m and m + p and we
+have two variables at play. Such estimates are much more amenable
+to analytic estimates (this is roughly why we can solve the ternary
+Goldbach problem, but not the binary one). If we ignored the indicator
+function 1p|m and relaxed p ∈ [P, 2P ] to p ≤ x then we can estimate
+                          X
+                               λ(m)λ(m + p)
+                         m,p<x
+
+using the circle method. Similarly, if we ignored the indicator function
+1p|m and the fact p is prime, we can evaluate
+                         X X
+                                     λ(m + n)
+                          m    n∈[P,2P ]
+
+using the Matomäki-Radziwill Theorem. Thus our main diﬃculty is
+to replace the indicator function with something simpler, and then to
+control the fact we have primes in short intervals.
+                        ON THE TWIN PRIME CONJECTURE                                 19
+
+  Since 1/m ≈ 1/(m + j) if |j| is smaller than m, we see that
+       X λ(m) X
+                     λ(m + p)1p|m
+       m<x
+           m
+                      p∈[P,2P ]
+                   1 X 1 X X
+            ≈                                 λ(m + j)λ(m + j + p)1p|m+j .
+                   J m<x m j≤J
+                                  p∈[P,2P ]
+
+Thus the proof boils down to showing that for ‘most’ m ≤ x we have
+        X X                                        J 
+                   λ(m + j)λ(m + j + p)1p|m+j = o          ,
+        j≤J
+                                                     log P
+                 p∈[P,2P ]
+
+for a suitable choice of J and P of similar size, both very small com-
+pared with x.
+
+5.2. Correlation between sign patterns and residue classes. We
+see that the values of λ(m + j)λ(m + j + p) appearing above are deter-
+mined by the vector xm = (λ(m+1), . . . , λ(m+2P +J)) ∈ {−1, 1}2P +J .
+Similarly,
+     Q the values of 1p|m+j are determined by m (mod Q), where
+Q = p∈[P,2P ] p. Thus we can rewrite our expression as
+          X                  X    X X                               X          1
+                                                aj aj+p 1p|h+j                   .
+                                                                    m≤x
+                                                                               m
+      a∈{−1,1}2P +J h (mod Q) j≤J p∈[P,2P ]
+                                                                 m≡h (mod Q)
+                                                                   xm =a
+
+In particular, if for any sign pattern a ∈ {−1, 1}2P +J we knew that the
+values of m such that xm = a were equidistributed (mod Q), then we
+could replace 1p|m+j with 1/p.
+  Unfortunately we do not know that the values are equidistributed.
+However, if we temporarily ﬁx a sign pattern a, we see that we are left
+to consider
+                               !
+                     X       1      X X                    
+                                 ·            aj aj+p 1p|h+j .
+                    m≤x
+                             m            j≤J
+                                        p∈[P,2P ]
+                   m≡h (mod Q)
+                     xm =a
+
+The second expression in parentheses depends only on h (mod p), which
+is independently uniformly distributed as h varies (mod Q). Therefore
+the sum over p is a sum of many independent expressions, so we can
+use concentration of measure to show that for each a there can only be
+a few residue classes which cause problems.
+Lemma 14 (Application of Chernoﬀ Bound). Let a ∈ {−1, 1}2P +J ,
+and let Ea be the set of residue classes y (mod Q) such that
+        X X                        X 1 X                 ǫJ
+                  aj aj+p 1p|y+j −               aj aj+p ≥       .
+              j≤J
+                                           p j≤J           log P
+     p∈[P,2P ]                            p∈[P,2P ]
+20                            JAMES MAYNARD
+
+Then Ea has size
+                                     10P 3 
+                     #Ea ≪ exp − 2            Q.
+                                    J log P
+   This means that the situation we have to rule out is that the set of
+m ≤ x with xm = a are highly concentrated in a very small number of
+residue classes (mod Q), and that for each residue class b (mod Q) the
+set of m ≤ x with m ≡ b (mod Q) are concentrated on a very small
+number of sign patterns.
+5.3. The entropy decrement argument. Probably the most novel
+part of Tao’s argument is handling the possibility that the residue
+classes are concentrated on a small set. This is the ‘entropy decrement
+argument’.
+   We wish to handle this possibility by showing there exists a scale
+(i.e. a choice of J and P ) such that the set of m with xm = a is not
+concentrated in a small number of residue classes (mod Q), for almost
+all relevant choices of a. By Lemma 14, we see that this means we can
+eﬀectively replace 1p|h+j with 1/p, since the bad residue classes from
+Ea have a negligible eﬀect.
+   This will be done by showing that if at some scale (J1 , P1 ) this is not
+the case, then there is a larger scale (J2 , P2 ) where xm is concentrated
+in a relatively smaller set. We can repeat this observation at most a
+bounded number of times, and so there must be some scale (J ′ , P ′ )
+when the residue classes were essentially equidistributed.
+   Let us ﬁrst choose (J1 , P1 ) as our initial scales, and let
+                    x(1)
+                     m = (λ(m + 1), . . . , λ(m + J1 ))
+             Q
+and Q1 =       P1 ≤p≤2P1 p.   Imagine for a simpliﬁcation that for each
+                                                              (1)
+residue class b (mod Q1 ), all m ≡ b (mod Q1 ) have xm ∈ Eb for
+some set Eb of size ≤ 2α1 J1 . Let
+                                                           
+                  x(2)
+                    m  =   λ(m   + 1), . . . , λ(m + rJ 1 )
+be the concatenation of xm , xm+J1 , . . . , xm+(r−1)J1 to form a vector at
+scale J2 = rJ1 . There are ≤ Q1 choices of a residue class for m and
+given such a choice there are ≤ 2α1 J1 choices for each xj , and so ≤
+                      (2)
+Q1 2α1 J2 choices of xm . For r large, this is 2(α1 +o(1))J2 .
+  We now let Q  P2 = rP1 , and consider the relevance of residue classes
+modulo Q2 = P ≤p≤2P P2 . First imagine that for most residue classes
+                                  (2)
+b (mod Q2 ) the set of possible xm with m ≡ b (mod Q2 ) is close to the
+maximal size 2α1 J2 - say at least 2(α1 −ǫ)J2 . Then by double counting
+we see that typically at least 2−ǫJ2 Q2 diﬀerent residue classes appear
+in the set of m such that xm = a for all of the relevant choices of
+a. In particular, for ǫ small enough we see this set of residue classes
+isn’t highly concentrated. This means that at this scale we avoid the
+obstruction, and so we’re good.
+                            ON THE TWIN PRIME CONJECTURE                                     21
+
+   Alternatively, it could be the case that for each residue class there
+are many fewer possible sign patterns - say ≤ 2α2 J2 for some α2 < α1 .
+Then we can consider a larger scale J3 = r2 J2 , and the concatenation
+  (3)      (2)    (2)       (2)
+xm of xm , xm+J2 , . . . , xm+(r2 −1)J2 . There are ≤ Q2 choices of residue
+class for m (mod Q2 ), and given such a choice ≤ 2α2 J2 choices for each
+  (2)
+xj . Thus there are ≤ Q2 2α2 J3 = 2(α2 +o(1))J3 choices.
+   Continuing in this way (be aware that we are oversimplifying details),
+we either ﬁnd a good scale, or a decreasing sequence α1 > α2 > . . . such
+that there are ≤ 2(αℓ +o(1))Jℓ choices of x(ℓ) . By carefully controlling the
+quantitative aspects, we ﬁnd that the αj must decrease enough at each
+stage such that this process terminates, meaning that we are in one of
+the good situations above for some choice of scale (J ′ , P ′), although we
+only have very weak control over the size of J ′ and P ′ .
+   The outcome of this is that we have found J ′ and P ′ such that for
+most m ≤ x
+X X                                           X X λ(m + j)λ(m + j + p)
+                 λ(m+j)λ(m+j+p)1p|m+j ≈                                       .
+j≤J ′    ′     ′                              j≤J ′   ′  ′
+                                                                      p
+    p∈[P ,2P ]                                             p∈[P ,2P ]
+
+
+5.4. The circle method. It suﬃces to show for most m ≤ x that
+          X X                                  J ′P ′ 
+                     λ(m + j)λ(m + j + p) = o         ′
+                                                        .
+          j≤J ′  ′ ′
+                                               log P
+                         p∈[P ,2P ]
+
+As mentioned before, this can be thought of a version of the Ternary
+Goldbach problem in short intervals. Let H = J ′ + 2P ′. We see that
+by Fourier expansion
+  X X
+              λ(m + j)λ(m + j + p)
+  j≤J ′ p∈[P ′ ,2P ′ ]
+
+                           1      X         X             bj  2       X         −bp 
+                         =                      λ(m + j)e                       e        ,
+                           H                               H                        H
+                               b (mod H)    j≤H                     p∈[P ′ ,2P ]
+                                                                              ′
+
+
+
+where e(x) = e2πix . The set of b for which
+                       X        −bp       P′ 
+                              e        =o
+                        ′   ′
+                                  H         log P ′
+                               p∈[P ,2P ]
+
+contribute a total of o(HP ′/ log P ′ ). However, the set B of b for which
+the right hand side is ≫ P ′ / log P ′ has size O(1), by considering a 4th
+power mean value. Thus these bad frequencies contribute
+                       P′          X               bj  2
+                ≪             sup       λ(m  + j)e         .
+                    H log P ′ b∈B j≤H               H
+
+But this is o(HP ′/ log P ′ ) by the Theorem 13.
+22                          JAMES MAYNARD
+
+                 6. Liouville in short intervals
+  Rather than sketch the proof of Theorem 13 itself, we will give a
+sketch of just the hardest case θ = 0. This constitutes the main new
+ideas in the work of Matomäki and Radziwill, and is essentially just a
+qualitative version of Theorem 9.
+Theorem 15 (Liouville function in almost all short intervals). Let
+ǫ > 0. Then there is a constant c(ǫ) such that the following holds.
+  If δX ≥ c(ǫ) and 0 < δ < 1, then for all but at most ǫX values of
+y ∈ [X, 2X] we have
+                         1    X
+                                     λ(n) ≤ ǫ.
+                        δy
+                            y≤n≤y(1+δ)
+
+
+PInformally, this shows that ‘almost all’ intervals [y, y(1 + δ)] have
+   n∈[y,y(1+δ)] λ(n) = o(δX), even when δX is going to inﬁnity arbitrarily
+slowly with X.
+
+6.1. Reduction to Dirichlet Polynomials. To show such a result,
+it suﬃces to show
+                  Z 2X
+                        1  X        2
+                                λ(n) = o(X)
+                   X   δy
+                            y≤n≤y(1+δ)
+
+as δX → ∞. Indeed, let Sǫ be the set of y ∈ [X, 2X] for which
+                       1    X
+                                   λ(n) ≥ ǫ.
+                      δy
+                            n∈[y,y(1+δ)]
+
+Then we see that Sǫ contributes at least ǫ2 m(Sǫ ) to the integral, where
+m(Sǫ ) is the measure of Sǫ . Therefore m(Sǫ ) = o(X) for any ﬁxed
+ǫ > 0, as required.
+  The standard way to attempt to estimate such integrals is to relate
+them to large values of Dirichlet polynomials. This can be achieved via
+the following lemma.
+Lemma 16 (Counting using Mellin transforms). Let |an | ≤ 1 be a real
+sequence. Then for any C > 0 we have
+      Z 2X
+            1                   X    1 C/δ X an 2
+                 X        2
+                                       Z
+                       an dy ≪     +                   it
+                                                          dt.
+       X   δy                   C    X 0    X≤n≤3X
+                                                      n
+               y≤n≤y(1+δ)
+
+                                                     it
+                                            P
+  This reduces the task to showing that       n an /n cannot be large
+very often. In particular, by choosing C as a large constant, we would
+be done if we could show
+                      Z C/δ X
+                                λ(n) 2
+(6.1)                             it
+                                       dt = o(X 2 ).
+                       0    n≤X
+                                 n
+                   ON THE TWIN PRIME CONJECTURE                           23
+
+We expect (6.1) to hold for δX → ∞, but we only know how to show
+this when δ ≥ X −5/12+ǫ . This is very frustrating, since one easily gets
+a bound which is almost good enough from the well-known mean value
+theorem.
+Lemma 17 (Mean value Theorem for Dirichlet polynomials). Let |an | ≤
+1 be a complex sequence. Then
+                   Z 2T X
+                             an 2
+                              it
+                                  dt ≪ T N + N 2 .
+                     T   n≤N
+                             n
+
+  This result is essentially sharp; if an = nit0 for some ﬁxed t0 ∈ [T, 2T ]
+then the contribution near t0 would contribute about N 2 , whereas a
+random choice of an would have a total contribution of about T N. The
+mean value estimate can be improved slightly if one is integrating over
+a smaller set.
+Lemma 18 (Montgomery-Halasz Mean Value Estimate). Let |an | ≤ 1
+be a complex sequence, and U ⊆ [T, 2T ] be a set of 1-separated points.
+Then              X X an 2
+                           it
+                              ≪ N 2 + #UT 1/2 N.
+                  t∈U n≤N
+                          n
+  From this, we see that one key roadblock is that it is necessary to
+show that λ(n) cannot behave like nit0 for any t0 ≪ 1/δ, since this
+would genuinely cause problems. Fortunately, since P λ(n) is−itclosely
+connected to the zeta function, we can show that n λ(n)n is al-
+ways a bit smaller than the trivial bound, which at least removes this
+obstruction.
+Lemma 19 (Consequences of a zero-free region for ζ(s)). Let |t| ≤
+exp((log x)5/4 ). Then there is a constant c > 0 such that
+                  X 1           x
+                        it
+                           ≪         + x exp(−c(log x)1/7 ),
+                  p<x
+                      p      t log x
+               X λ(n)
+                          ≪ x exp(−c(log x)1/7 ).
+               n<x
+                   nit
+   If one happens to have coeﬃcients which factor nicely, then the above
+ ∞
+L bounds can be combined with Lemma 17 to give a suitable result.
+For example, we see that for (log P )100 ≤ T ≤ exp((log P )5/4 ) we have
+Z 2T X                                                 Z 2T
+                 1 2    X       1 2           P2                X       1 2
+                  it             it
+                                    dt ≪           100                   it
+                                                                            dt
+ T     P ≤p ≤2P
+                p 1            p 2        (log P )      T              p 2
+         1          X/P ≤p2 ≤2X/P                            X/P ≤p2 ≤2X/P
+                                                  2
+                                               X          TP 
+                                         ≪             1 +     ,
+                                           (log P )100     X
+which gives a good bound if T < X/P . Unfortunately one doesn’t
+necessarily have a nice factorization like this in general. Building on
+24                          JAMES MAYNARD
+
+the pioneering work of Vinogradov, the strongest previous work on
+primes and Liouville was on using combinatorial formulae to express
+such expressions with terms with nice factorizations, or with terms with
+very well-controlled coeﬃcients.
+
+6.2. Factorization of typical integers. The key idea which Matomäki
+and Radziwill exploit is that unlike for primes, the Dirichlet polynomial
+associated to the Liouville function naturally obtains many convenient
+factorizations because of the fact that most integers have ‘small’ prime
+factors.
+Lemma 20 (Almost all integers have many small prime factors). Let
+|an | ≤ 1 be a complex sequence. Let Ih = [exp((log h)9/10 ), h] with
+h ≤ X 1/2 . Then for all but O(y/(log log h)1/4 ) values of y ∈ [X, 2X]
+we have
+       X             10       X         X                  δX       
+             an =                    an      1+O                       .
+                  log log h                           (log log h)1/4
+     y≤n≤y(1+δ)              y≤n≤y(1+δ)      p|n
+                                            p∈Ih
+                                      P               P
+  Thus we can work with an = λ(n) p|n,p∈Ih 1 = − mp=n λ(m)1p∈Ih
+instead of λ(n). This might look like a more complicated function, but
+the key advantage is that now our Dirichlet polynomial can essentially
+be factored into two diﬀerent Dirichlet polynomials, and we have con-
+trol over the lengths of the two factors. After splitting the range of
+primes into intervals [P, 2P ], with this trick we ﬁnd it is suﬃcient to
+show that for any P ∈ Ih we have
+          Z C/δ X                                         X2 
+                         1 2      X        λ(m) 2
+(6.2)                                             dt = o            .
+           0    P ≤p≤2P
+                        pit                  mit          (log P )2
+                             X/2P ≤m≤3X/P
+
+By Lemma 19, we have that m λ(m)/mit ≪ X/(P log10 X) if |t| ≤
+                                 P
+log3 X, which gives the result in this case.
+  We now consider log3 X ≤ |t| ≤ X, so |t| ≥ log P . Provided h ≥
+exp((log X)9/10 )), we see that P ∈ Ih implies |t| ≤ X ≤ exp((log h)10/9 ) ≤
+exp((log P )5/4 ). Thus, by Lemma 19, we have
+                            X 1 2           P
+                                   it
+                                      ≪           2
+                                                    .
+                         P ≤p≤2P
+                                 p       (log P )
+
+Combining this with the mean value estimate for m λ(m)/mit then
+                                                     P
+shows this total contribution is O(X/(log P )4 ) provided that δX ≥ h.
+Choosing h = exp((log X)9/10 ) gives the result for δX ≥ exp((log X)9/10 ).
+This is already well beyond what was viewed as within reach before the
+Matomäki-Radziwill work, and demonstrates the power of the new idea
+of using such factorizations to improve on mean-value estimates. Their
+result goes much further, however.
+                       ON THE TWIN PRIME CONJECTURE                                                        25
+
+6.3. Iterative factorization. We can use Lemma 20 several times
+for diﬀerent choices of h rather than just once. This gives that for a
+suitable choice of h1 ≤ h2 ≤ · · · ≤ hJ
+                         J 
+        X                Y            10           X                          X
+                 an =                                             an                      1 + o(δX).
+                         i=1
+                                  log log hj
+    y≤n≤y(1+δ)                                   y≤n≤y(1+δ)               p1 ,...,pJ |n
+                                                                           pj ∈Ihj
+
+As before, we are left to show something like
+Z C/δ                                                               X2 
+             X                λ(m)           2   X      1 2
+                                                            dt = o             .
+ log X                    mit pit2 . . . pitJ P ≤p ≤2P pit1         (log P1 )2
+       X/P1 ≤mp2 ...pJ ≤2X/P1                         1       1       1
+         p2 ∈Ih2 , ..., pJ ∈IhJ
+
+The set T1 of t ∈ [log X, C/δ] for which | p1 1/pit1 | ≤ P12 /(log P1 )2
+                                                   P
+cause
+ P no itproblems provided δX ≥ h1 . However, for the terms when
+| p1 1/p1 | is large, now we cannot assume that h1 is large enough that
+Lemma 19 can apply. We therefore have to study the exceptional set
+E1 = [log X, C/δ] \ T1 . After splitting according to the size of p2 we
+wish to show
+                               λ(m)                      1 2                X2
+Z             X                               2   X                                 
+                                                             dt = o                    .
+ E1                        mit pit3 . . . pitJ P ≤p ≤2P pit           P12 (log P2 )2
+    X/P1 P2 ≤mp3 ...pJ ≤2X/P1 P2                          2       2        2
+        p3 ∈Ih3 , ..., pJ ∈IhJ
+
+We
+ P ﬁrst−itconsider     the contribution from t ∈ T2 , those t ∈ E1 such that
+                   0.9
+| p2 p2 | ≤ P2 . We would still lose too much from applying the mean
+value theorem directly, but instead we re-insert the sum | p1 p−it
+                                                                   P
+                                                                      1 | ≥
+              2
+P1 /(log P1 ) , to ﬁnd for any ℓ > 0 the above integral is bounded by
+       P          −2ℓ Z                               λ(m)     2         1 2ℓ
+            1
+                                     X                               X
+  1.8
+P2                                                                              dt.
+       (log P1 ) 2
+                         E1                       m p3 . . . pJ P ≤p ≤2P pit1
+                                                     it  it   it
+                               X/P1 P2 ≤mp3 ...pJ ≤2X/P1 P2                                   1   1    1
+                                   p3 ∈Ih3 , ..., pJ ∈IhJ
+
+
+If we choose ℓ such that P1ℓ ∈ [P1 P2 , P12 P2 ], then Lemma 17 gives a
+bound
+                            X              2          X
+              −2ℓ+o(ℓ) 1.8
+         ≪ P1         P2          · (2ℓP1 )ℓ ≪ ℓℓ 2+o(1)        .
+                            P1 P2                   P1    P20.2
+This is acceptable if ℓ is not too large, which happens if say log log P2 ≤
+(log P1 )/100.
+   We are therefore left to consider the remaining set E2 = E1 \ T2 ,
+where both the p1 -sum and the p2 -sum are large. Continuing in this
+manner, we consider in turn the p3 -sum, the p4 -sum etc until the pJ -
+sum, continually splitting the integral according to whether the sum is
+small (in which case we can bound it) or large (in which case we consider
+the next sum). At the j th stage, we can handle the contribution from
+26                                  JAMES MAYNARD
+
+parts of the integral where
+                                                      1−ǫj
+                                    X
+                                             p−it
+                                              j   ≤ Pj
+                               Pj ≤pj ≤2Pj
+
+for a suitable sequence ǫ2 ≤ · · · ≤ ǫJ ≤ 1/5 (the choice ǫj = 1/5−1/(5j)
+works), and provided that the hj are also chosen to increase suitably
+             1/100j 2
+(hj = exp(hj−1 ) works). Thus we are left to consider the part of the
+integral when all the sums are large. If J is large enough, we ﬁnd that
+hJ ≥ exp((log X)9/10 ), and so by Lemma 19 we have
+                          X                   PJ
+(6.3)                              p−it
+                                    J   ≤         100
+                                                      .
+                      P ≤p ≤2P
+                                          (log X)
+                          J     J     J
+
+
+On the other hand, we mayPassume    hJ ≤ exp((log X)99/100 ). By con-
+                                −it
+sidering a large power of pJ pJ Lemma 17 shows that the set of
+                                      4/5
+t ∈ [0, 1/δ] for which | pJ p−it          has cardinality O(X 1/2−ǫ ).
+                        P
+                             J | > PJ
+Thus we can use (6.3) and then apply Lemma 18 to deduce
+                   1 2                     λ(m) 2
+     Z      X                 X
+                   it
+                                                  dt
+      EJ P ≤p ≤2P pJ                        mit
+           J   J   J          X/P1 ...PJ ≤m≤2X/P1 ...PJ
+
+                                   PJ2       X2
+                                                             1−ǫ     X       
+                              ≪                          + X
+                               (log X)200 P12 . . . PJ2          P1 . . . PJ
+                                           X2
+                              ≪ 2        2
+                                                        .
+                               P1 . . . PJ−1 (log X)200
+Finally, this has bounded the last bit of the integral, giving the result.
+  For more details of the Matomäki-Radziwill Theorem, we refer the
+reader to the survey of Soundararajan [64].
+
+                                     References
+ [1] R. C. Baker and T. Freiberg. Limit points and long gaps between primes. Q.
+     J. Math., 67(2):233–260, 2016.
+ [2] R. C. Baker and P. Pollack. Bounded gaps between primes with a given prim-
+     itive root, II. Forum Math., 28(4):675–687, 2016.
+ [3] R. C. Baker and L. Zhao. Gaps between primes in Beatty sequences. Acta
+     Arith., 172(3):207–242, 2016.
+ [4] R. C. Baker and L. Zhao. Gaps of smallest possible order between primes in
+     an arithmetic progression. Int. Math. Res. Not. IMRN, (23):7341–7368, 2016.
+ [5] W. D. Banks, T. Freiberg, and J. Maynard. On limit points of the sequence of
+     normalized prime gaps. Proc. Lond. Math. Soc. (3), 113(4):515–539, 2016.
+ [6] W. D. Banks, T. Freiberg, and C. Turnage-Butterbaugh. Consecutive primes
+     in tuples. Acta Arith., 167(3):261–266, 2015.
+ [7] E. Bombieri. On the large sieve. Mathematika, 12:201–225, 1965.
+ [8] E. Bombieri and H. Davenport. Small diﬀerences between prime numbers. Proc.
+     Roy. Soc. Ser. A, 293:1–18, 1966.
+ [9] E. Bombieri, J. B. Friedlander, and H. Iwaniec. Primes in arithmetic progres-
+     sions to large moduli. Acta Math., 156(3-4):203–251, 1986.
+                     ON THE TWIN PRIME CONJECTURE                                27
+
+[10] E. Bombieri, J. B. Friedlander, and H. Iwaniec. Primes in arithmetic progres-
+     sions to large moduli. II. Math. Ann., 277(3):361–393, 1987.
+[11] E. Bombieri, J. B. Friedlander, and H. Iwaniec. Primes in arithmetic progres-
+     sions to large moduli. III. J. Amer. Math. Soc., 2(2):215–224, 1989.
+[12] A. Castillo, C. Hall, R. Lemke Oliver, P. Pollack, and L. Thompson. Bounded
+     gaps between primes in number ﬁelds and function ﬁelds. Proc. Amer. Math.
+     Soc., 143(7):2841–2856, 2015.
+[13] J. R. Chen. On the representation of a larger even integer as the sum of a
+     prime and the product of at most two primes. Sci. Sinica, 16:157–176, 1973.
+[14] J. R. Chen. On the Goldbach’s problem and the sieve methods. Sci. Sinica,
+     21(6):701–739, 1978.
+[15] S. Chowla. The Riemann hypothesis and Hilbert’s tenth problem. Mathematics
+     and Its Applications, Vol. 4. Gordon and Breach Science Publishers, New York-
+     London-Paris, 1965.
+[16] L. Chua, S. Park, and G. D. Smith. Bounded gaps between primes in special
+     sequences. Proc. Amer. Math. Soc., 143(11):4597–4611, 2015.
+[17] A. de Polignac. Recherches nouvelles sur les nombres premiers. Comptes Ren-
+     dus Acad. Sci., (29):397–401, 1849.
+[18] P. D. T. A. Elliott and H. Halberstam. A conjecture in prime number theory.
+     In Symposia Mathematica, Vol. IV (INDAM, Rome, 1968/69), pages 59–72.
+     Academic Press, London, 1970.
+[19] P. Erdös. The diﬀerence of consecutive primes. Duke Math. J., 6:438–441, 1940.
+[20] K. Ford, B. Green, S. Konyagin, J. Maynard, and T. Tao. Long gaps between
+     primes. J. Amer. Math. Soc., 31(1):65–105, 2018.
+[21] K. Ford, B. Green, S. Konyagin, and T. Tao. Large gaps between consecutive
+     prime numbers. Ann. of Math. (2), 183(3):935–974, 2016.
+[22] É. Fouvry. Autour du théorème de Bombieri-Vinogradov. Acta Math., 152(3-
+     4):219–244, 1984.
+[23] É. Fouvry and F. Grupp. On the switching principle in sieve theory. J. Reine
+     Angew. Math., 370:101–126, 1986.
+[24] E. Fouvry and H. Iwaniec. On a theorem of Bombieri-Vinogradov type. Math-
+     ematika, 27(2):135–152 (1981), 1980.
+[25] E. Fouvry and H. Iwaniec. Primes in arithmetic progressions. Acta Arith.,
+     42(2):197–218, 1983.
+[26] N. Frantzikinakis. An averaged Chowla and Elliott conjecture along indepen-
+     dent polynomials. Int. Math. Res. Not. IMRN, (12):3721–3743, 2018.
+[27] N. Frantzikinakis and B. Host. The logarithmic Sarnak conjecture for ergodic
+     weights. Ann. of Math. (2), 187(3):869–931, 2018.
+[28] T. Freiberg. Short intervals with a given number of primes. J. Number Theory,
+     163:159–171, 2016.
+[29] D. A. Goldston, J. Pintz, and C. Y. Yıldırım. Primes in tuples. I. Ann. of
+     Math. (2), 170(2):819–862, 2009.
+[30] É. Goudout. Théorème d’Erdős–Kac dans presque tous les petits intervalles.
+     Acta Arith., 182(2):101–116, 2018.
+[31] A. Granville. Primes in intervals of bounded length. Bull. Amer. Math. Soc.
+     (N.S.), 52(2):171–222, 2015.
+[32] G. H. Hardy and J. E. Littlewood. Some problems of ‘Partitio numerorum’;
+     III: On the expression of a number as a sum of primes. Acta Math., 44(1):1–70,
+     1923.
+[33] W. Huang and X. Wu. On the set of the diﬀerence of primes. Proc. Amer.
+     Math. Soc., 145(9):3787–3793, 2017.
+28                              JAMES MAYNARD
+
+[34] M. N. Huxley. Small diﬀerences between consecutive primes. Mathematika,
+     20:229–232, 1973.
+[35] M. N. Huxley. Small diﬀerences between consecutive primes. II. Mathematika,
+     24(2):142–152, 1977.
+[36] M. N. Huxley. An application of the Fouvry-Iwaniec theorem. Acta Arith.,
+     43(4):441–443, 1984.
+[37] D. A. Kaptan. A note on small gaps between primes in arithmetic progressions.
+     Acta Arith., 172(4):351–375, 2016.
+[38] O. Klurman. Correlations of multiplicative functions and applications. Com-
+     pos. Math., 153(8):1622–1657, 2017.
+[39] O. Klurman and A. Mangerel. Rigidity theorems for multiplicative functions.
+     Math. Ann., 372(1-2):651–697, 2018.
+[40] E. Kowalski. Gaps between prime numbers and primes in arithmetic progres-
+     sions [after Y. Zhang and J. Maynard]. Astérisque, (367-368):Exp. No. 1084,
+     ix, 327–366, 2015.
+[41] S. Lester, K. Matomäki, and M. Radziwill. Small scale distribution of zeros and
+     mass of modular forms. J. Eur. Math. Soc. (JEMS), 20(7):1595–1627, 2018.
+[42] H. Li and H. Pan. Bounded gaps between primes of a special form. Int. Math.
+     Res. Not. IMRN, (23):12345–12365, 2015.
+[43] J. Li, K. Pratt, and G. Shakan. A lower bound for the least prime in an
+     arithmetic progression. Q. J. Math., 68(3):729–758, 2017.
+[44] H. Maier. Small diﬀerences between prime numbers. Michigan Math. J.,
+     35(3):323–344, 1988.
+[45] H. Maier and M. T. Rassias. Large gaps between consecutive prime numbers
+     containing perfect k-th powers of prime numbers. J. Funct. Anal., 272(6):2659–
+     2696, 2017.
+[46] K. Matomäki and M. Radziwill. Multiplicative functions in short intervals.
+     Ann. of Math. (2), 183(3):1015–1056, 2016.
+[47] K. Matomäki, M. Radziwill, and T. Tao. An averaged form of Chowla’s con-
+     jecture. Algebra Number Theory, 9(9):2167–2196, 2015.
+[48] K. Matomäki, M. Radziwill, and T. Tao. Sign patterns of the Liouville and
+     Möbius functions. Forum Math. Sigma, 4:e14, 44, 2016.
+[49] K. Matomäki and X. Shao. Vinogradov’s three primes theorem with almost
+     twin primes. Compos. Math., 153(6):1220–1256, 2017.
+[50] J. Maynard. Small gaps between primes. Ann. of Math. (2), 181(1):383–413,
+     2015.
+[51] J. Maynard. Dense clusters of primes in subsets. Compos. Math., 152(7):1517–
+     1554, 2016.
+[52] J. Maynard. Large gaps between primes. Ann. of Math. (2), 183(3):915–933,
+     2016.
+[53] H. Parshall. Small gaps between conﬁgurations of prime polynomials. J. Num-
+     ber Theory, 162:35–53, 2016.
+[54] G. Z. Pil′ tjaı̆. The magnitude of the diﬀerence between consecutive primes. In
+     Studies in number theory, No. 4 (Russian), pages 73–79. Izdat. Saratov. Univ.,
+     Saratov, 1972.
+[55] J. Pintz. On the ratio of consecutive gaps between primes. In Analytic number
+     theory, pages 285–304. Springer, Cham, 2015.
+[56] J. Pintz. Patterns of primes in arithmetic progressions. In Number theory—
+     Diophantine problems, uniform distribution and applications, pages 369–379.
+     Springer, Cham, 2017.
+[57] P. Pollack. Bounded gaps between primes with a given primitive root. Algebra
+     Number Theory, 8(7):1769–1786, 2014.
+                      ON THE TWIN PRIME CONJECTURE                                  29
+
+[58] P. Pollack and L. Thompson. Arithmetic functions at consecutive shifted
+     primes. Int. J. Number Theory, 11(5):1477–1498, 2015.
+[59] D. H. J. Polymath. Variants of the Selberg sieve, and bounded intervals con-
+     taining many primes. Res. Math. Sci., 1:Art. 12, 83, 2014.
+[60] D. H. J. Polymath, W. Castryck, E. Fouvry, G. Harcos, E. Kowalski, P. Michel,
+     P. Nelson, E. Paldi, J. Pintz, A. V. Sutherland, T. Tao, and X.-F. Xie. New
+     equidistribution estimates of Zhang type. Algebra Number Theory, 8(9):2067–
+     2199, 2014.
+[61] R. A. Rankin. The diﬀerence between consecutive prime numbers. IV. Proc.
+     Amer. Math. Soc., 1:143–150, 1950.
+[62] G. Ricci. Sull’andamento della diﬀerenza di numeri primi consecutivi. Riv.
+     Mat. Univ. Parma, 5:3–54, 1954.
+[63] K. Soundararajan. Small gaps between prime numbers: the work of Goldston-
+     Pintz-Yıldırım. Bull. Amer. Math. Soc. (N.S.), 44(1):1–18, 2007.
+[64] K. Soundararajan. The Liouville function in short intervals. Astérisque,
+     (390):Exp. No. 1119, 453–479, 2017. Séminaire Bourbaki. Vol. 2015/2016. Ex-
+     posés 1104–1119.
+[65] T. Tao. The Erdős discrepancy problem. Discrete Anal., pages Paper No. 1,
+     29, 2016.
+[66] T. Tao. The logarithmically averaged Chowla and Elliott conjectures for two-
+     point correlations. Forum Math. Pi, 4:e8, 36, 2016.
+[67] J. Teräväinen. Almost primes in almost all short intervals. Math. Proc. Cam-
+     bridge Philos. Soc., 161(2):247–281, 2016.
+[68] J. Teräväinen. On binary correlations of multiplicative functions. Forum Math.
+     Sigma, 6:e10, 41, 2018.
+[69] J. Thorner. Bounded gaps between primes in Chebotarev sets. Res. Math. Sci.,
+     1:1:4, 2014.
+[70] L. Troupe. Bounded gaps between prime polynomials with a given primitive
+     root. Finite Fields Appl., 37:295–310, 2016.
+[71] S. Uchiyama. On the diﬀerence between consecutive prime numbers. Acta
+     Arith., 27:153–157, 1975. Collection of articles in memory of Juriı̆ Vladimirovič
+     Linnik.
+[72] A. Vatwani. Bounded gaps between Gaussian primes. J. Number Theory,
+     171:449–473, 2017.
+[73] A. I. Vinogradov. The density hypothesis for Dirichet L-series. Izv. Akad. Nauk
+     SSSR Ser. Mat., 29:903–934, 1965.
+[74] J. Wu. Chen’s double sieve, Goldbach’s conjecture and the twin prime problem.
+     Acta Arith., 114(3):215–273, 2004.
+[75] Y. Zhang. Bounded gaps between primes. Ann. of Math. (2), 179(3):1121–1174,
+     2014.
+   E-mail address: james.alexander.maynard@gmail.com
+

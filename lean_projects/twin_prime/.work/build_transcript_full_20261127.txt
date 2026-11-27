@@ -1,0 +1,8 @@
+# cold recompile transcript, 2026-11-27T04:30:46-08:00, artifact:
+f27df0cac226c1a7f16a5057d2d7f6f49b5f22b2018aab10acf7c877be7ae90e  TwinPrime.lean
+info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+info: installing /tmp/.elan/toolchains/leanprover--lean4---v4.36.0
+✔ [7078/7080] Built TwinPrime (1.6s)
+Build completed successfully (7080 jobs).
+exit_code=0
+TOTAL_LINES=7

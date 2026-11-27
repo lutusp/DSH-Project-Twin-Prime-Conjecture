@@ -1,0 +1,27 @@
+info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+info: installing /tmp/.elan/toolchains/leanprover--lean4---v4.36.0
+.work/err_probes.lean:15:39: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+.work/err_probes.lean:15:45: error: unexpected token '['; expected command
+.work/err_probes.lean:18:13: error: unexpected token 'private'; expected 'lemma'
+.work/err_probes.lean:23:48: error: linarith failed to find a contradiction
+x : ℕ
+h : min 2 x = 2
+a✝ : x < 2
+⊢ False
+failed
+.work/err_probes.lean:26:53: error: Type mismatch
+  rfl
+has type
+  ?m.15 = ?m.15
+but is expected to have type
+  ↑(m + 1) = ↑m + 1
+.work/err_probes.lean:28:8: error: typeclass instance problem is stuck
+  AddMonoidWithOne ?m.15
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddMonoidWithOne` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+(∏' (p : ℕ), if p = p then 1 else 1) > 0 : Prop
+.work/err_probes.lean:34:8: warning: declaration uses `sorry`
+Declarations are sorry-free!

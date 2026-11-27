@@ -1,0 +1,10 @@
+\documentclass{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}\setmonofont{DejaVu Sans Mono}
+\usepackage{amsmath,amssymb}
+\usepackage{stmaryrd}
+\usepackage{newunicodechar}
+\newunicodechar{⨅}{\ensuremath{\bigsqcap}}
+\begin{document}
+code: \texttt{f (\detokenize{⨅} s)}
+\end{document}

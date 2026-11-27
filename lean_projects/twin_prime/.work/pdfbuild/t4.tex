@@ -1,0 +1,8 @@
+\documentclass{article}
+\usepackage{unicode-math}
+\setmainfont{DejaVu Sans}\setmonofont{DejaVu Sans Mono}
+\usepackage{stmaryrd}\usepackage{newunicodechar}
+\AtBeginDocument{\newunicodechar{⨅}{\ensuremath{\bigsqcap}}}
+\begin{document}
+code: \texttt{HasProd f (⨅ s : Finset ℕ, ∏ i ∈ s, f i)}; text: ⨅; math: $\bigsqcap$
+\end{document}

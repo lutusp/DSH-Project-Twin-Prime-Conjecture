@@ -1,0 +1,21 @@
+--- a/lean_projects/twin_prime/TwinPrime.lean
++++ b/lean_projects/twin_prime/TwinPrime.lean
+@@ -164,12 +164,13 @@ namespace TwinPrime
+   let g : ℤ → ℤ := fun x => (x + s) % (p : ℤ)
+   -- Key lemma: (h i + s) % p = (h i % p + s) % p = g (f i)
+   have h_gf : ∀ i, (h i + s) % (p : ℤ) = g (f i) := by
+-    intro i; rw [Int.add_emod]; simp [f, g]
++    intro i; rw [Int.add_emod]; rfl
+   -- image cardinality: image (g ∘ f) = (image f).image g
+   have h_card_aux : (Finset.univ.image (fun i => (h i + s) % (p : ℤ)))
+       = (Finset.univ.image f).image g := by
+-    rw [← Finset.image_image]
+-    congr 1
+-    ext i : Fin k
+-    rw [h_gf]
++    rw [← Finset.image_comp]
++    congr 1
++    ext i
++    rw [h_gf]
+   have h_card : #(Finset.univ.image (fun i => (h i + s) % (p : ℤ)))
+       = #(Finset.univ.image f).image g := by
