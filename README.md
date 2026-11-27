@@ -1,0 +1,12 @@
+### DSH Project: Twin Prime Conjecture
+
+* This project uses AI to explore the Twin Prime Conjecture ([Twin Prime: Wikipedia](https://en.wikipedia.org/wiki/Twin_prime)) and performs a Lean analysis, based primarily on a canonical paper on this topic: [On the Twin Prime Conjecture](https://arxiv.org/abs/1910.14674) (arXiv:1910.14674, James Maynard, 2019).
+* Here is a technical/mathematical summary of the project: [REPORT.pdf](./REPORT.pdf), written entirely by DeepSeek Harness, hereafter DSH.
+* This project produced no important mathematical breakthroughs, and the prevailing key twin prime result remains $|p_1 - p_2| \le 246$ (theorem 6 of James Maynard's survey).
+* This project is as much a test of a recently configured locally-hosted AI engine as it is a study of prime numbers or mathematics.
+* My recently reconfigured local system consists of two interconnected Nvidia DGX Spark machines hosting [nvidia/Qwen3.8-Flash-Next-NVFP4](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-NVFP4), managed by [a custom Docker-based VLLM incarnation](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Dual-DGX-Sparks).
+* Upon installing this LLM and driver, I discovered that the combination required all that the two Spark boxes could provide -- in fact, to support the new configuration, to maximize available system resources, I needed to abandon full-graphics RDP terminal sessions and rely on a classic Secure Shell terminal session.
+* So it seems that, when these Spark boxes are configured and tuned for maximum performance, one must abandon certain conveniences. This confirms that they are servers, not personal computers, all appearances to the contrary.
+* After testing various agents on this platform, I have gradually moved toward [DeepSeek Harness](https://www.deepseek.com/en/harness/) (DSH), which is quite a remarkable agentic environment although rather demanding of system resources.
+* I should add that, on a small system hosting a modest LLM, DSH may lose its way, never to return, saying "Deep Thinking ...". When this first happened to me, an investigation revealed this resulted from the fact that a small LLM, predisposed to reason excessively, will collide with DSH's tendency to reason as well, and the two of them may descend into what I can only describe as a *reasoning collision* from which neither escapes.
+* I should emphasize that when I asked, DSH provided this reasoning-collision explanation, but only after I connected it to a larger LLM that was better able to accommodate its behavior.
